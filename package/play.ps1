@@ -262,6 +262,18 @@ if ((Test-Path -LiteralPath $arena -PathType Container) -and (Test-Path -Literal
     }
 }
 
+# "Repair Saves.cmd": saves an update left unable to load are written again
+# as new saves beside them. Nothing is changed or deleted, and no game starts.
+if ($env:KOTORACADEMY_REPAIR) {
+    Write-Host 'KOTOR Academy: checking your saves. This can take a few minutes.'
+    Write-Host ''
+    & $game 'repair-saves' | Out-Host
+    Write-Host ''
+    Write-Host 'A repaired save appears in the Load menu with "(repaired)" after its name.'
+    [void](Read-Host 'Press Enter to close')
+    exit 0
+}
+
 # A window asks which game to play: KOTOR on the left, KOTOR II on the
 # right, a game that is not installed greyed out. Closed without a choice:
 # $null. $picture draws the window into a file instead (for review).

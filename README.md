@@ -60,6 +60,25 @@ That is it. Next time, just use the desktop shortcut.
 
 KOTOR Academy finds your games by itself. If it cannot find one, it tells you which, and lets you pick that game's folder. It never changes anything in your game folders.
 
+## Updating to a newer version
+
+You do not need to remove the old version first, and you keep your saves.
+
+1. Close the game.
+2. Download the newest `KOTOR-Academy-alpha-windows.zip` (Step 3 above).
+3. Right-click it and choose **Extract All**. Pick the place where your **KOTOR Academy** folder already is (for example your Desktop), so the new files go into the same folder. When Windows asks, choose **Replace the files in the destination**.
+4. Play as usual. Your desktop shortcut still works.
+
+What is kept: your saves, your settings, your mods, and where your games are. None of these are in the download, so nothing overwrites them.
+
+**Your old saves keep working.** Just load one as usual. If a save was made with an older version and needs updating, the game does it by itself while loading and tells you so:
+
+- Your character, party, items and story are kept.
+- You start at the entrance of the area you saved in, and places you visited earlier may be back to how they were when you first walked in.
+- Your old save is not changed. The updated one appears as a new save with "(repaired)" after its name. Keep playing from that one.
+
+If you would rather put the new version in a new folder, that works too: it will ask once more where your games are, and you copy anything from the old `mods` folder into the new one.
+
 ## Optional: add mods for better looks
 
 You do not need any of these. The game plays fine without them. They only change how KOTOR I looks.
@@ -134,6 +153,7 @@ Delete the **KOTOR Academy** folder and the desktop shortcut. Your games are unt
 - **The game closes as soon as it starts**: start it again. The launcher tries DirectX 12 first and then lets your graphics card choose, and switches back by itself if the mode it remembered stops working. Your graphics card needs DirectX 12 or Vulkan; if it still closes, update the graphics driver. To make the launcher forget its remembered choice by hand, open `paths.txt` in your KOTOR Academy folder and delete the line `GRAPHICS=auto`.
 - **My energy shield does nothing**: a shield works only while it is worn. Press **I**, open the Equipment tab and put it on an arm, then press the shield key.
 - **Stuck in the Ebon Hawk's crew quarters with only "CutStart" to point at** (KOTOR I): this was a bug in earlier downloads for a woman who began as a Jedi Guardian or Sentinel. Download the newest release and load a save from before you boarded the ship. In a save made inside the quarters, point at "CutStart" and use it to start the vision.
+- **A save refuses to load after an update, or after changing mods**: the game normally fixes this by itself when you load the save (see "Updating to a newer version"). If a save still refuses, or a door to a place you visited before will not let you through, close the game and double-click **Repair Saves** in your KOTOR Academy folder. It checks every save, which can take several minutes, and writes each one it can fix as a new save with "(repaired)" after its name. Your original saves are never changed or deleted. Your character, party, items and story progress are kept; places you visited earlier may be reset to how they were when you first walked in. If a save still cannot be fixed, the window says why.
 - **Where are my saves?** Press the Windows key, type `%APPDATA%\kjk` and press Enter. Delete that folder only if you want to wipe your saves and settings.
 - **Setting a game folder by hand**: copy `paths.example.txt`, name the copy `paths.txt`, and type the game's folder into it.
 
@@ -215,7 +235,7 @@ The full explanation, with the numbers, is in [How combat works](docs/COMBAT.md)
 - Not every side quest and planet order has been played through by hand.
 - Movie Duels Update 7 and 8 are untested.
 - Only the Steam versions of the games have been tested. Other copies should work; tell us if one does not.
-- An update can make a save from an older version refuse to load.
+- An update can change a save from an older version: the game updates it when you load it, and places you visited earlier may be reset (see "Updating to a newer version").
 - Adding, removing or changing files in the `mods` folder or in a game's `Override` folder can make existing saves refuse to load. Decide on your mods before you start a playthrough.
 - This update reads `Override` differently, so a save made with mods in `Override` on an older version may refuse to load.
 - Your graphics card needs DirectX 12 or Vulkan. Older cards with neither cannot start the game.
