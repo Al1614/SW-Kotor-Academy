@@ -262,6 +262,7 @@ The full explanation, with the numbers, is in [How combat works](docs/COMBAT.md)
 - **KOTOR II**: party switching, lost companion gear, the secret tomb's black screen, the Peragus containment console that could not be targeted, a set-aside character appearing in scenes, and a black screen aboard the Ebon Hawk after a vision with nothing to say.
 - **Boarding the Ebon Hawk (KOTOR I)**: the ramp could stop asking "Board or Fly" and stay shut until the game was restarted, for example after loading a save while the question was up. Fixed in the 7 December package.
 - **KOTOR II enemies grow with your level**, as in the original game: more health, better defence, attack and saves. Before, they stayed at their starting strength and fell in a hit or two late in the game. Enemies already standing in an area you saved in keep their old strength until you enter a new area.
+- **Shopkeepers behind counters can be talked to.** Greeta Holda in the Czerka office on Tatooine could not be reached, which blocked the peaceful Sand People quest (KOTOR I).
 - **A body felled in the air** falls and dies on the ground.
 - **Beasts are hit as wide as they stand.**
 - **Grenades that burst on a body** show their burst on the ground under it.

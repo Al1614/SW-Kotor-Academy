@@ -4,7 +4,7 @@
 
 Every number the game's own rules use, and what it does. The game reads these very values: change one in `data/rules/`, build, and the game plays by it. The numbers a game's data holds (a weapon's dice, a power's cost, a feat's row) are the game install's own; `kjk rules` lists them as the game reads them, beside these.
 
-Edition `2dcdfe439e217cbf`.
+Edition `7aec28f13216d94e`.
 
 ## Contents
 
@@ -10161,6 +10161,18 @@ A character walking to disarm or recover a mine stops at 0.9 times the reach it 
 <a id="targeting-walk-walk-ms"></a>**Walk Time Limit** = **10 seconds** (`10000 ms`) · `targeting.walk.walk_ms`
 
 A walk to a target is canceled after 10 seconds.
+
+<sub>Source: ours. Code: `sim::target::Walk::stride`.</sub>
+
+<a id="targeting-walk-settle-ms"></a>**Walk Held Up** = **0.4 seconds** (`400 ms`) · `targeting.walk.settle_ms`
+
+A character walking to a target that comes no nearer for 400 ms, but is already within the action's full reach, performs it from there: a shopkeeper behind a counter is talked to across it.
+
+<sub>Source: ours (a player report: Greeta Holda in Tatooine's Czerka office, 3.26 m away behind her counter, could not be talked to). Code: `sim::target::Walk::stride`.</sub>
+
+<a id="targeting-walk-closer"></a>**Walk Progress** = **0.05 m** · `targeting.walk.closer`
+
+A walk counts as coming nearer when it closes 0.05 meters.
 
 <sub>Source: ours. Code: `sim::target::Walk::stride`.</sub>
 
