@@ -197,7 +197,78 @@ The short version:
 
 The full explanation, with the numbers, is in [How combat works](docs/COMBAT.md). Every rule the game plays by is in the [rulebook](docs/RULEBOOK.md). Console cheats for single-player are in the [cheat sheet](docs/CHEATS.md).
 
-## What is new in this update
+## What is new in version 3
+
+### Fly your ship (KOTOR I)
+
+- **Board or fly.** Walk up the Ebon Hawk's ramp on a landing pad and the game asks whether to board as usual or to fly.
+- **Take off by hand.** Hold **Shift** (gamepad **RT**) to lift off the real landing pad, climb through the sky and come out in space over the planet. **Ctrl** (**LT**) brings you back down.
+- **Fly between planets.** In space, point the ship at a planet and press the action button: the game asks "Travel to …?". Say yes and you arrive in space over that planet, fly down to its landing pad, pick your party and walk out as usual.
+- **The classic galaxy map is still there.** Travelling from inside the Ebon Hawk works as it always did, and **M** switches between the map and the flight. Yavin Station and the Unknown World are reached the classic way only.
+- **Choose your ship.** A terminal at each landing pad lets you pick which ship you fly.
+- **Free camera** around the ship, larger and finer planets, engine glow.
+- **Pause works in flight**: the menu opens over the flight and you carry on when you close it.
+- KOTOR II keeps its normal galaxy map in this version; flight there comes in a later update.
+
+### Ride a swoop bike while exploring
+
+- **Call a swoop from the item wheel** and ride it through outdoor areas, on the paths or off them. It reverses, lifts over kerbs, climbs banks and has engine sound.
+- **Choose its body and paint**, including a street bike and a junk speeder; a game that lacks a body borrows it from the other game.
+
+### Lightsaber Forms and new powers
+
+- **The seven lightsaber Forms** each have their own stance, guard and special, shown in your character's own poses. KOTOR I shows them with KOTOR II's icons.
+- **Enemy Force users fight in the Forms too.**
+- **Academy techniques**, bought from level 15: **Force Lightsabers** (floating blades that take your saber's colour and each deal a whole saber hit), **Meditation**, **Dark Regenerate** (for the fully dark side: restores you twice per battle while you stand in a rage) and **Void Drain**.
+- **Saber locks**: losing one knocks you down, they start less often, and no Force power can be begun inside one.
+- **Held guard keeps off Force powers** aimed at you.
+- **Saber-kill slow motion**: a short slow-down on a killing saber blow.
+
+### Smarter enemies
+
+- **Blade wielders fence**: they think through pain, press when they are winning, sprint when there is an opening, pick their powers by the moment and stay out from under an enemy in the air.
+- **The great duellists fight as themselves.**
+- **Gunners change firing position** during a fight.
+- **Enemies notice a player cutting at them**, and step round each other when chasing.
+- **Retrying a fight rolls new dice**, so fights differ each time.
+
+### Combat practice arena
+
+- **New fighters**: Jango Fett and Boba Fett (with jetpack flight and wrist flamethrower), Darth Sion, who rages and returns, Darth Nihilus with Void Drain and his KOTOR II death, Atris and Darth Traya with her floating blades.
+- **Play as** Darth Sion or Darth Nihilus.
+- **Fight in a chosen place**: the games' own duel grounds, including places from the other game, the Trayus Core and the Ravager bridge.
+- **NPC Spawner**: meet the arena's fighters where you stand, with the area's own people as bystanders.
+- **A practice terminal in every battle room.**
+- **The arena's opening hold** gives everyone a moment before the fight begins.
+
+### New gear and looks
+
+- **Fett armour**: its wearer looks like Jango or Boba Fett, can fly, and holds any gun; the Fetts' own guns are items.
+- **Sith Eradicator and Sith Governor armours.**
+- **Silver lightsaber blade** in both games, plus new hilts.
+- **A put-away lightsaber hangs on your belt.**
+- **The crew aboard the Ebon Hawk are dressed** in what you gave them, and both wardrobe outfits wear the games' own modelled bodies.
+- **Thinner Episode III and Episode VI blade styles.**
+
+### Controls and menus
+
+- **Attacks and mouse buttons can be rebound** in Options.
+- **Long descriptions scroll** everywhere.
+- **"Walk in melee combat" off**: creatures with a blade out run as you do.
+
+### Fixes
+
+- **Saves from older versions are repaired when loaded**, and saves made before the new items load as they were left.
+- **KOTOR II**: party switching, lost companion gear, the secret tomb's black screen, the Peragus containment console that could not be targeted, a set-aside character appearing in scenes, and a black screen aboard the Ebon Hawk after a vision with nothing to say.
+- **A body felled in the air** falls and dies on the ground.
+- **Beasts are hit as wide as they stand.**
+- **Grenades that burst on a body** show their burst on the ground under it.
+- **A deflected blaster bolt** shows its block long enough to be seen.
+- **Head items** sit at the eyes, and worn items from other areas are drawn.
+- **Dark Regenerate** now holds your character in place while it runs, and shows an animation in KOTOR I.
+- **Flying to Dantooine** brings the ship down on the enclave's landing pad.
+
+### Earlier updates
 
 - **KOTOR II's galaxy map opens.** You can leave Peragus for Telos and travel between planets from the map.
 - **KOTOR Academy Combat.** Attacks that land now make the original game's attack roll: a hit deals full damage, a miss deals nothing, and a miss against a blade shows as a block. The first alpha's combat is still there as **Fast Combat** in Options → Gameplay, from the main menu or the pause menu.
@@ -219,6 +290,8 @@ The full explanation, with the numbers, is in [How combat works](docs/COMBAT.md)
 - **Unspent skill points, feats and Force powers carry over** to your next level-up: on the custom path you can press OK with picks left and take them later.
 - **Level-ups tell you what they gave**, including Auto Level Up (for example "+5 skill ranks, +1 feats").
 - **Repeating blasters** no longer deal a full attack with every bolt: three bolts make one attack, as in the original games. This applies to enemies, companions and you.
+- **Lightsabers use Dexterity to hit when it is higher than Strength**, as in the original games (in The Sith Lords this needs the Finesse: Lightsabers feat). Bastila and other agile Jedi land far more of their attacks.
+- **Droids and humans have separate equipment lists**: T3-M4's and HK-47's slots only offer droid parts, and everyone else's only offer their own gear.
 - **Companions keep the weapon you gave them** when you move to another area.
 - **Party selection**: the shoulder buttons cycle past it like any other menu tab, and pressing a highlighted portrait adds or removes that companion.
 - **Headgear shows** on your character and companions when you equip a mask, visor or band.
@@ -232,6 +305,7 @@ The full explanation, with the numbers, is in [How combat works](docs/COMBAT.md)
 
 ## Known issues
 
+- Ship flight is in KOTOR I only for now. KOTOR II uses its normal galaxy map.
 - Not every side quest and planet order has been played through by hand.
 - Movie Duels Update 7 and 8 are untested.
 - Only the Steam versions of the games have been tested. Other copies should work; tell us if one does not.

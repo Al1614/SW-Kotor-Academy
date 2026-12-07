@@ -4,7 +4,7 @@
 
 Every number the game's own rules use, and what it does. The game reads these very values: change one in `data/rules/`, build, and the game plays by it. The numbers a game's data holds (a weapon's dice, a power's cost, a feat's row) are the game install's own; `kjk rules` lists them as the game reads them, beside these.
 
-Edition `c48eb760e7dd4b7e`.
+Edition `2dcdfe439e217cbf`.
 
 ## Contents
 
@@ -43,6 +43,7 @@ Edition `c48eb760e7dd4b7e`.
   - [Unarmed Combat](#weapons-unarmed)
 - [Feats](#feats)
   - [Weapon Training](#feats-weapon)
+  - [Finesse](#feats-finesse)
   - [Two-Weapon Fighting and Dueling](#feats-two-weapon)
   - [Saving Throws](#feats-saves)
   - [Skill Feats](#feats-skills)
@@ -105,6 +106,7 @@ Edition `c48eb760e7dd4b7e`.
   - [Starting a Lock](#saber-locks-start)
   - [Pushing](#saber-locks-contest)
   - [Breaking a Lock](#saber-locks-end)
+  - [Victory Blows](#saber-locks-victory)
 - [Thrown and Lost Lightsabers](#saber-throw)
   - [Throw Lightsaber](#saber-throw-out)
   - [Return](#saber-throw-back)
@@ -148,6 +150,11 @@ Edition `c48eb760e7dd4b7e`.
   - [Regeneration in TSL](#force-tsl-regeneration)
   - [Script Routines](#force-routines)
 - [Force Power Effects](#force-effects)
+  - [Force Lightsabers Flurry](#force-effects-floating)
+  - [Learning the academy techniques](#force-effects-academy)
+  - [Void Drain](#force-effects-void-drain)
+  - [Dark Regenerate](#force-effects-dark-regenerate)
+  - [Academy Battle Meditation](#force-effects-meditation)
   - [Burst of Speed, Knight Speed and Master Speed](#force-effects-speed)
   - [Force Aura, Force Shield and Force Armor](#force-effects-protect)
   - [Force Valor, Knight Valor and Master Valor](#force-effects-valor)
@@ -159,6 +166,7 @@ Edition `c48eb760e7dd4b7e`.
   - [Stun, Paralysis and Mind Trick](#force-effects-states)
   - [Lasting Effects](#force-effects-lasting)
 - [Lightsaber Forms and Force Forms](#forms)
+  - [KOTOR I Jedi training](#forms-training)
   - [Form I: Shii-Cho](#forms-shii-cho)
   - [Form II: Makashi](#forms-makashi)
   - [Form III: Soresu](#forms-soresu)
@@ -169,6 +177,8 @@ Edition `c48eb760e7dd4b7e`.
   - [Force Form I: Force Focus](#forms-focus)
   - [Force Form III: Force Affinity](#forms-affinity)
   - [Force Forms II and IV: Force Potency and Force Mastery](#forms-costs)
+  - [Heavy Forms](#forms-weight)
+  - [Enemy Force Users' Forms](#forms-enemies)
 - [Combat Behavior](#ai)
   - [Combat Tempo](#ai-tempo)
   - [Attacking](#ai-hands)
@@ -181,6 +191,7 @@ Edition `c48eb760e7dd4b7e`.
   - [Force Powers](#minds-powers)
   - [Items, Grenades and Special Attacks](#minds-items)
   - [Cutscenes and Duels](#minds-scenes)
+  - [Jetpack Fliers](#minds-jetpack)
 - [Encounters](#encounters)
   - [Triggering an Encounter](#encounters-starting)
   - [Placing Creatures](#encounters-making)
@@ -212,6 +223,8 @@ Edition `c48eb760e7dd4b7e`.
 - [Beasts and Fists](#creatures)
   - [Beasts](#creatures-beasts)
   - [Fists](#creatures-fists)
+  - [Darth Sion (Undying)](#creatures-sion)
+  - [Darth Nihilus (Ravager)](#creatures-nihilus)
 - [Falling and Reviving](#downed)
   - [Getting Up](#downed-rising)
   - [Reviving](#downed-revive)
@@ -234,9 +247,11 @@ Edition `c48eb760e7dd4b7e`.
   - [Healing Over Time](#world-healing)
   - [Battle Music](#world-battle-music)
 - [Movement](#movement)
+  - [Exploration Swoop](#movement-exploration-swoop)
   - [On the Ground](#movement-ground)
   - [In the Air](#movement-air)
   - [Body Size](#movement-body)
+  - [Jetpack](#movement-jetpack)
   - [Controls](#movement-keys)
   - [Landing](#movement-landing)
   - [Rolls](#movement-rolls)
@@ -841,6 +856,12 @@ A creature's chance to flinch from a hit is divided by 2.
 
 <sub>Source: JA (NPC skill level 1); a delegated decision. Code: `sim::combat::death::pain_chance`.</sub>
 
+<a id="combat-flinch-rest-ms"></a>**Rest After a Flinch** = **1 second** (`1000 ms`) · `combat.flinch.rest_ms`
+
+A creature or party member no player controls cannot be made to flinch again for 1 second after a flinch ends.
+
+<sub>Source: the owner's playtest, 2026-11-29, after JA's pain debounce: Darth Nihilus stood flinching through hit after hit. Code: `sim::world::harm`.</sub>
+
 ### <a id="combat-sheet"></a>Character Sheet
 
 Each attribute's modifier is (score - 10) / 2. A Force user spends Force
@@ -1256,6 +1277,13 @@ A player character cannot equip such a weapon. A creature that already holds one
 Adds a +2 damage bonus with weapons of the feat's type.
 
 <sub>Source: the feats' descriptions. Code: `sim::combat::damage::weapon_roll`.</sub>
+
+### <a id="feats-finesse"></a>Finesse
+
+A lightsaber's attack roll uses Dexterity in place of Strength when
+Dexterity is the higher. In KOTOR every lightsaber does; in The Sith Lords
+the character needs Finesse: Lightsabers, and Finesse: Melee Weapons does
+the same for other blades.
 
 ### <a id="feats-two-weapon"></a>Two-Weapon Fighting and Dueling
 
@@ -2069,6 +2097,12 @@ Everyone within the blast radius and in its line of sight is caught. A successfu
 Area of Effect: 4 meter radius.
 
 <sub>Source: KOTOR (`k_sup_grenade`'s 4 m). Code: `sim::combat::grenades::RADIUS`.</sub>
+
+<a id="grenades-blast-drop-m"></a>**Burst on the Ground** = **2.5 m** · `grenades.blast.drop_m`
+
+A grenade that bursts on a body shows its burst on the ground under it, when ground lies within 2.5 meters below. Whom the blast reaches is still measured from where the grenade burst.
+
+<sub>Source: the owner's playtest, 2026-11-29: a grenade thrown down from a jetpack burst in the air over its target. Code: `sim::world::bolts::grounded`.</sub>
 
 <a id="grenades-blast-dc"></a>**Reflex DC** = **15** · `grenades.blast.dc`
 
@@ -3187,6 +3221,12 @@ The fast style moves between attacks at ×1.5 speed.
 
 <sub>Source: JA: saber move transitions. Code: `sim::motion::play_speed`.</sub>
 
+<a id="saber-moves-styles-npc-pace"></a>**Swing Pace of Other Characters** = **×0.75** · `saber_moves.styles.npc_pace`
+
+A character no player controls, enemy or companion, plays its blade's swings at ×0.75 speed: its attacks, the moves between them, and its starts from and returns to the ready stance. A swing is seen through instead of snapping past, and such a character attacks less often. Parries and blocks keep their own pace.
+
+<sub>Source: Owner's decision, 28 Nov 2026: players reported half swings from NPCs. Code: `sim::motion::play_speed`.</sub>
+
 <a id="saber-moves-styles-strong-transitions"></a>**Strong Style Recovery** = **×0.75** · `saber_moves.styles.strong_transitions`
 
 The strong style moves between attacks at ×0.75 speed.
@@ -3682,8 +3722,8 @@ guard or knock the loser down.
 
 ### <a id="saber-locks-start"></a>Starting a Lock
 
-A clash of blades outside a special attack starts a lock 2 in 20 times, and a
-blocked attack 1 in 20 times (3 in 10
+A clash of blades outside a special attack starts a lock 1 in 20 times, and a
+blocked attack 1 in 20 times (2 in 10
 when the defender's offense is more than 1
 above the attacker's). Both fighters must be on the ground, level, close
 and facing each other, and neither may be crouched, rolling, jumping or
@@ -3693,9 +3733,9 @@ A downward attack locks high; a diagonal or side attack locks on its side.
 Otherwise the lock is chosen at random one time in 11.
 Two players lock only when friendly fire is on.
 
-<a id="saber-locks-start-clash-odds"></a>**Lock Chance: Clash** = **2 in 20** · `saber_locks.start.clash_odds`
+<a id="saber-locks-start-clash-odds"></a>**Lock Chance: Clash** = **1 in 20** · `saber_locks.start.clash_odds`
 
-Two blades that clash start a lock 2 in 20 times.
+Two blades that clash start a lock 1 in 20 times.
 
 <sub>Source: JA: saber locks. Code: `sim::world::sabers`.</sub>
 
@@ -3705,9 +3745,9 @@ A blocked attack starts a lock 1 in 20 times.
 
 <sub>Source: JA's legacy block. Code: `sim::world::sabers`.</sub>
 
-<a id="saber-locks-start-block-odds-up"></a>**Lock Chance: Stronger Defender** = **3 in 10** · `saber_locks.start.block_odds_up`
+<a id="saber-locks-start-block-odds-up"></a>**Lock Chance: Stronger Defender** = **2 in 10** · `saber_locks.start.block_odds_up`
 
-A blocked attack starts a lock 3 in 10 times when the defender's offense is well above the attacker's.
+A blocked attack starts a lock 2 in 10 times when the defender's offense is well above the attacker's.
 
 <sub>Source: JA's legacy block. Code: `sim::world::sabers`.</sub>
 
@@ -3799,6 +3839,12 @@ A lock lasts at most 10 seconds, then breaks with no winner.
 
 <sub>Source: JA: saber locks. Code: `sim::combat::saber::lock::LOCK_MS`.</sub>
 
+<a id="saber-locks-contest-opening-ms"></a>**Lock Opening Hold** = **0.6 seconds** (`600 ms`) · `saber_locks.contest.opening_ms`
+
+Inputs are banked while the blades first bind for 0.6 seconds, then start pushing.
+
+<sub>Source: Local lock presentation tuning. Code: `sim::world::sabers`.</sub>
+
 <a id="saber-locks-contest-strong-arm"></a>**Strength Bonus** = **2** · `saber_locks.contest.strong_arm`
 
 A character with a Strength modifier of +2 or more pushes harder in a lock.
@@ -3823,6 +3869,18 @@ Each push moves the lock by the fighter's offense +1.
 
 <sub>Source: JA: saber locks. Code: `sim::world::sabers`.</sub>
 
+<a id="saber-locks-contest-drill-hits-per-press"></a>**Practice Pushes per Press** = **1** · `saber_locks.contest.drill_hits_per_press`
+
+Each fighter in the practice drill gains 1 push per press, so the contest responds to timing.
+
+<sub>Source: Academy practice tuning (provisional). Code: `sim::world::sabers`.</sub>
+
+<a id="saber-locks-contest-drill-push-strength"></a>**Practice Push Strength** = **5** · `saber_locks.contest.drill_push_strength`
+
+Each practice push advances by 5 animation frames for either fighter.
+
+<sub>Source: Academy practice tuning (provisional). Code: `sim::world::sabers`.</sub>
+
 ### <a id="saber-locks-end"></a>Breaking a Lock
 
 The winner breaks through the loser's guard when its push strength and pushes
@@ -3831,8 +3889,8 @@ The loser cannot block until its stagger is over. Otherwise a winner with
 pushes left knocks the loser down; with none, both simply break away. A
 lock with no winner pushes both fighters apart.
 
-A creature knocked down by a lost lock may die of it. A party member is
-knocked unconscious instead. Plot characters are not affected.
+Every won lock deals one blow as the blades break. Its strength is rolled
+separately from the contest. Vitality, shields and story protections apply.
 
 <a id="saber-locks-end-super-break-roll"></a>**Guard Break Roll** = **2 / 4** · `saber_locks.end.super_break_roll`
 
@@ -3848,17 +3906,17 @@ A fighter whose guard is broken cannot block for 0.25 seconds after its stagger.
 
 <sub>Source: JA. Code: `sim::world::sabers`.</sub>
 
-<a id="saber-locks-end-loss-down-ms"></a>**Lock Knockdown** = **1.1 seconds** (`1100 ms`) · `saber_locks.end.loss_down_ms`
+<a id="saber-locks-end-loss-down-ms"></a>**Lock Knockdown** = **1.8 seconds** (`1800 ms`) · `saber_locks.end.loss_down_ms`
 
-The loser of a lock is knocked down for 1.1 seconds when the winner has pushes left.
+The loser of a lock is knocked down for 1.8 seconds.
 
-<sub>Source: JA: saber locks. Code: `sim::combat::saber::lock::LOSS_DOWN_MS`.</sub>
+<sub>Source: JA: saber locks (1100 ms, and only when the winner had pushes left); the owner's playtest, 2026-12-03: the loser walked away from a won lock and struck first. Code: `sim::combat::saber::lock::LOSS_DOWN_MS`.</sub>
 
-<a id="saber-locks-end-loss-push"></a>**Lock Knockback** = **8.1 meters per second** (`320 units/s`) · `saber_locks.end.loss_push`
+<a id="saber-locks-end-loss-push"></a>**Lock Knockback** = **2.3 meters per second** (`90 units/s`) · `saber_locks.end.loss_push`
 
-The loser of a lock is knocked back at 8.1 meters per second.
+The loser of a lock is knocked back at 2.3 meters per second.
 
-<sub>Source: JA: saber locks. Code: `sim::combat::saber::lock::shove`.</sub>
+<sub>Source: JA: saber locks (320); lowered 2026-12-03 so the winner can follow up. Code: `sim::combat::saber::lock::shove`.</sub>
 
 <a id="saber-locks-end-loss-lift"></a>**Lock Knockback Lift** = **2.5 meters per second** (`100 units/s`) · `saber_locks.end.loss_lift`
 
@@ -3878,11 +3936,56 @@ A lock with no winner lifts both fighters at 3.8 meters per second.
 
 <sub>Source: JA: saber locks. Code: `sim::combat::saber::lock::shove`.</sub>
 
-<a id="saber-locks-end-loss-kill"></a>**Lock Death** = **40%** · `saber_locks.end.loss_kill`
+<a id="saber-locks-end-loss-kill"></a>**Historic JA Lock Death (reference only)** = **40%** · `saber_locks.end.loss_kill`
 
-A creature knocked down by a lost lock dies if a roll of 0-40% is higher than its remaining vitality points as a percent of its maximum.
+The original JA trace compares a roll up to 40% to the loser's remaining vitality. Academy lock victories use the victory blow rules.
 
-<sub>Source: JA (C22). Code: `sim::combat::saber::lock::loss_kills`.</sub>
+<sub>Source: JA reference (C22). Code: `sim::combat::saber::lock::loss_kills`.</sub>
+
+### <a id="saber-locks-victory"></a>Victory Blows
+
+A won lock delivers one immediate saber blow. Its tier and percentage are
+rolled after the victor is known. These initial weights and ranges are tunable.
+
+<a id="saber-locks-victory-weights"></a>**Victory Blow Weights** = **40 / 35 / 20 / 5** · `saber_locks.victory.weights`
+
+light **40** · moderate **35** · heavy **20** · decisive **5**
+
+A won lock rolls with relative weights of 40 light, 35 moderate, 20 heavy, and 5 decisive.
+
+<sub>Source: Academy tuning (provisional). Code: `sim::combat::saber::lock::victory_blow`.</sub>
+
+<a id="saber-locks-victory-light"></a>**Light Victory Blow** = **35% / 65%** (`35 / 65%`) · `saber_locks.victory.light`
+
+least **35%** · most **65%**
+
+This tier rolls 35 to 65% of the winner's ordinary saber damage before target protections.
+
+<sub>Source: Academy tuning (provisional). Code: `sim::combat::saber::lock::victory_blow`.</sub>
+
+<a id="saber-locks-victory-moderate"></a>**Moderate Victory Blow** = **80% / 120%** (`80 / 120%`) · `saber_locks.victory.moderate`
+
+least **80%** · most **120%**
+
+This tier rolls 80 to 120% of the winner's ordinary saber damage before target protections.
+
+<sub>Source: Academy tuning (provisional). Code: `sim::combat::saber::lock::victory_blow`.</sub>
+
+<a id="saber-locks-victory-heavy"></a>**Heavy Victory Blow** = **145% / 200%** (`145 / 200%`) · `saber_locks.victory.heavy`
+
+least **145%** · most **200%**
+
+This tier rolls 145 to 200% of the winner's ordinary saber damage before target protections.
+
+<sub>Source: Academy tuning (provisional). Code: `sim::combat::saber::lock::victory_blow`.</sub>
+
+<a id="saber-locks-victory-decisive"></a>**Decisive Victory Blow** = **250% / 350%** (`250 / 350%`) · `saber_locks.victory.decisive`
+
+least **250%** · most **350%**
+
+This tier rolls 250 to 350% of the winner's ordinary saber damage before target protections.
+
+<sub>Source: Academy tuning (provisional). Code: `sim::combat::saber::lock::victory_blow`.</sub>
 
 ## <a id="saber-throw"></a>Thrown and Lost Lightsabers
 
@@ -5207,6 +5310,164 @@ Plague, Force Suppression, Force Breach, Fury and Force Body.
 Where a power's script applies effects of its own, its values are used in
 place of these. No bonus counts twice.
 
+### <a id="force-effects-floating"></a>Force Lightsabers Flurry
+
+Three lightsabers leave the caster and ignite, then guard the caster or fly to the selected opponent and return. The power drains Force points for as long as it lasts.
+
+<a id="force-effects-floating-cost"></a>**Cost** = **28** · `force_effects.floating.cost`
+
+Activation costs 28 Force points.
+
+<a id="force-effects-floating-duration-ms"></a>**Duration ms** = **30000** · `force_effects.floating.duration_ms`
+
+The formation lasts 30000 simulation milliseconds.
+
+<a id="force-effects-floating-drain-seconds"></a>**Drain seconds** = **14** · `force_effects.floating.drain_seconds`
+
+From its activation the power drains the caster's Force at the rate that empties a full pool in 14 seconds, and no Force regenerates while it lasts; without the points to pay it ends.
+
+<sub>Source: the owner, 2026-12-05: at 2.5 points a second the Force still rose while the blades were out; enough to drain within 10 seconds of using them. Later that day: that drains a tiny bit too quick, add 3-5 seconds by draining less.</sub>
+
+<a id="force-effects-floating-emerge-ms"></a>**Emerge ms** = **450** · `force_effects.floating.emerge_ms`
+
+Each hilt takes 450 milliseconds to leave the caster for its place, one after another.
+
+<a id="force-effects-floating-ignite-ms"></a>**Ignite ms** = **350** · `force_effects.floating.ignite_ms`
+
+Once out, each blade ignites over 350 milliseconds.
+
+<a id="force-effects-floating-flight-ms"></a>**Flight ms** = **1080** · `force_effects.floating.flight_ms`
+
+Each saber takes 1080 milliseconds to wind up, cut and return.
+
+<a id="force-effects-floating-windup-ms"></a>**Windup ms** = **220** · `force_effects.floating.windup_ms`
+
+Each saber winds up harmlessly for 220 milliseconds.
+
+<a id="force-effects-floating-guidance-ms"></a>**Guidance ms** = **344** · `force_effects.floating.guidance_ms`
+
+The launch aim can follow the target for 344 milliseconds or until the first contact, whichever comes first.
+
+<a id="force-effects-floating-aim-speed-units"></a>**Aim speed units** = **365** · `force_effects.floating.aim_speed_units`
+
+During guidance, the aim point can move at up to 365 world units a second.
+
+<a id="force-effects-floating-aim-lead-ms"></a>**Aim lead ms** = **96** · `force_effects.floating.aim_lead_ms`
+
+Guidance leads horizontal target motion by 96 milliseconds, up to the lead distance limit.
+
+<a id="force-effects-floating-aim-lead-limit-units"></a>**Aim lead limit units** = **20** · `force_effects.floating.aim_lead_limit_units`
+
+Guidance can place the aim at most 20 world units ahead of the target.
+
+<a id="force-effects-floating-cut-end-ms"></a>**Cut end ms** = **700** · `force_effects.floating.cut_end_ms`
+
+Contact damage ends 700 milliseconds after the blade leaves its guard.
+
+<a id="force-effects-floating-recall-ms"></a>**Recall ms** = **320** · `force_effects.floating.recall_ms`
+
+Recalling a volley ends attack contact immediately and returns its blades over 320 milliseconds.
+
+<a id="force-effects-floating-stagger-ms"></a>**Stagger ms** = **120** · `force_effects.floating.stagger_ms`
+
+Successive blades launch 120 milliseconds apart.
+
+<a id="force-effects-floating-length-units"></a>**Length units** = **38** · `force_effects.floating.length_units`
+
+A floating blade extends 38 world units from its hilt.
+
+<a id="force-effects-floating-range-units"></a>**Range units** = **420** · `force_effects.floating.range_units`
+
+A volley can target a foe within 420 world units.
+
+<a id="force-effects-floating-share"></a>**Share** = **775** · `force_effects.floating.share`
+
+Each blade deals 775 thousandths of a normal saber hit on contact.
+
+<sub>Source: the owner's playtests: at 667 (2026-12-03) a volley dealt what ordinary swings did, so giving up the held saber bought nothing; at 1000 (2026-12-05) the blades were a little too powerful, a cut of 20 to 25 percent asked.</sub>
+
+### <a id="force-effects-academy"></a>Learning the academy techniques
+
+Battle Meditation and Force Lightsabers Flurry are not known from the start: each is bought with a Force power pick when a level is taken, like any other power.
+
+<a id="force-effects-academy-level"></a>**Level** = **15** · `force_effects.academy.level`
+
+A character with Force powers to pick may choose them from character level 15.
+
+### <a id="force-effects-void-drain"></a>Void Drain
+
+Darth Nihilus (Ravager)'s own, for the one who plays him: he holds his hand out and takes vitality from every enemy within his drain's range (creatures.nihilus.range_m) at once, and all of it returns to him. Nothing keeps it off: no guard, no resistance and no saving throw.
+
+<a id="force-effects-void-drain-uses"></a>**Uses** = **2** · `force_effects.void_drain.uses`
+
+Each use costs the caster's full Force pool divided by 2: a full pool pays for 2.
+
+<sub>Source: the owner, 2026-12-05: the drain should only be able to be used twice in a force bar, so half the bar counts as 1.</sub>
+
+<a id="force-effects-void-drain-hp"></a>**Hp** = **50** · `force_effects.void_drain.hp`
+
+Each use takes at least 50 hit points from each enemy it reaches, rolled anew for each up to force_effects.void_drain.hp_most, and returns what it took.
+
+<sub>Source: the owner, 2026-12-05: it should channel to every enemy and do heavy damage, possibly 50 points, heal Nihilus with each point it takes, and not be blockable or savable.</sub>
+
+<a id="force-effects-void-drain-hp-most"></a>**Hp most** = **150** · `force_effects.void_drain.hp_most`
+
+At most it takes 150 hit points from an enemy: each whole number from the least to this is as likely.
+
+<sub>Source: the owner, 2026-12-05: make the drain have a random chance of having a damage range of 50-150 on opponents.</sub>
+
+<a id="force-effects-void-drain-consume-ms"></a>**Consume ms** = **1.5 seconds** (`1500 ms`) · `force_effects.void_drain.consume_ms`
+
+One it kills is wrapped in the dark side's red cloud, and after 1500 ms its body fades away at once rather than after its usual wait.
+
+<sub>Source: the owner, 2026-12-05: when opponents die from the power the red Force cloud engulfs their bodies and they disappear, as Darth Nihilus does at his end; the time is the engine's.</sub>
+
+<a id="force-effects-void-drain-hand-ms"></a>**Hand ms** = **1.2 seconds** (`1200 ms`) · `force_effects.void_drain.hand_ms`
+
+He holds his hand out for 1200 ms, striking no blow meanwhile.
+
+<sub>Source: the owner, 2026-12-05: he needs to raise his arm out; the time is the engine's.</sub>
+
+### <a id="force-effects-dark-regenerate"></a>Dark Regenerate
+
+The wounds drawn closed in a rage, as Darth Sion does: all hit points return. It may be used twice in a battle (creatures.sion.returns), counted anew once the battle is over. Only one fully of the dark side may buy it, with a Force power pick, and only while fully of the dark side may it be used.
+
+<a id="force-effects-dark-regenerate-level"></a>**Level** = **18** · `force_effects.dark_regenerate.level`
+
+Dark Regenerate may be bought from character level 18.
+
+<sub>Source: the owner, 2026-12-05: a Force power for level 18 dark side users.</sub>
+
+<a id="force-effects-dark-regenerate-alignment"></a>**Alignment** = **10** · `force_effects.dark_regenerate.alignment`
+
+Fully of the dark side is an alignment of 10 or less, of 100.
+
+<sub>Source: the owner, 2026-12-05: they have to be fully dark side to acquire it and use it, otherwise it is restricted; the number is the engine's reading of fully.</sub>
+
+### <a id="force-effects-meditation"></a>Academy Battle Meditation
+
+A player-activated focus that reveals committed attacks and strengthens the user's Dexterity and lightsaber damage.
+
+<a id="force-effects-meditation-cost"></a>**Cost** = **20** · `force_effects.meditation.cost`
+
+Activation costs 20 Force points.
+
+<a id="force-effects-meditation-duration-ms"></a>**Duration ms** = **12000** · `force_effects.meditation.duration_ms`
+
+Focus lasts 12000 simulation milliseconds.
+
+<a id="force-effects-meditation-dexterity"></a>**Dexterity** = **4** · `force_effects.meditation.dexterity`
+
+While active, Dexterity increases by 4.
+
+<a id="force-effects-meditation-saber-damage"></a>**Saber damage** = **3** · `force_effects.meditation.saber_damage`
+
+Each wielded lightsaber gains 3 bonus damage.
+
+<a id="force-effects-meditation-preview-range-m"></a>**Preview range m** = **4** · `force_effects.meditation.preview_range_m`
+
+Committed strikes within 4 metres can appear in the warning.
+
 ### <a id="force-effects-speed"></a>Burst of Speed, Knight Speed and Master Speed
 
 While a speed power is active, the Jedi gains a bonus to Defense and
@@ -5468,6 +5729,18 @@ at any time. Changing Forms takes no action and costs no Force points.
 A lightsaber Form has effect only while a lightsaber is wielded in the main
 hand. A Force Form is always in effect.
 
+### <a id="forms-training"></a>KOTOR I Jedi training
+
+KOTOR I saber forms follow levels earned in Jedi classes.
+
+<a id="forms-training-k1-levels"></a>**KOTOR I Jedi levels for saber forms** = **1 / 3 / 5 / 7 / 9 / 11 / 13** · `forms.training.k1_levels`
+
+Shii-Cho **1** · Makashi **3** · Soresu **5** · Ataru **7** · Shien **9** · Niman **11** · Juyo **13**
+
+KOTOR I grants saber forms at Jedi class levels 1 / 3 / 5 / 7 / 9 / 11 / 13.
+
+<sub>Source: Provisional expansion tuning. Code: `sim::combat::forms::learned`.</sub>
+
 ### <a id="forms-shii-cho"></a>Form I: Shii-Cho
 
 The Determination Form. Attack Modifier: +1
@@ -5697,6 +5970,54 @@ Force Potency and Force Mastery: Force powers cost 1.2 times as many Force point
 
 <sub>Source: TSL's executable (`CSWSpell::GetAdjustedForcePoints`). Code: `sim::combat::forms::cost`.</sub>
 
+### <a id="forms-weight"></a>Heavy Forms
+
+Shien and Juyo are the heavy Forms: their cuts take about a third longer than
+the other Forms' and they give up Defense, so each lightsaber blow struck
+from their stance does more damage. It holds for anyone who fights in the
+stance, friend or enemy: an enemy in a heavy stance hits as hard, and
+defends with that Form's Defense penalty, as a party member in it does.
+
+Extra attacks a round (Juyo's own for the party, Force Speed's) already
+multiply a blow's damage; with them the weight is not added on top.
+
+<a id="forms-weight-damage"></a>**Lightsaber Damage by Form** = **100% / 100% / 100% / 100% / 130% / 100% / 130%** (`1000 / 1000 / 1000 / 1000 / 1300 / 1000 / 1300 ‰`) · `forms.weight.damage`
+
+Shii-Cho **100%** · Makashi **100%** · Soresu **100%** · Ataru **100%** · Shien **130%** · Niman **100%** · Juyo **130%**
+
+A lightsaber blow from a Form's stance keeps this share of its damage: Shii-Cho 100%, Makashi 100%, Soresu 100%, Ataru 100%, Shien 130%, Niman 100% and Juyo 130%.
+
+<sub>Source: the owner's call, 2026-12-04: heavy stances should do heavier damage, the trade-off being speed and protection; 1300 is the measured length of their cuts over the others' (412 ms against 317 ms). Code: `sim::combat::forms::weight`.</sub>
+
+### <a id="forms-enemies"></a>Enemy Force Users' Forms
+
+A Force user who is not of the party fights in a lightsaber Form too: in its
+stance and with its cuts, as often as it would have swung without one. Its
+numbers stay its own: a Form's bonuses are the party's alone. A named
+duellist has its own Form. Anyone
+else has the most advanced Form of its temperament that its Jedi levels have
+reached, by the levels of KOTOR I's training; before any, Shii-Cho.
+
+Darth Malak and Darth Nihilus keep their own stances and fight their Form's
+cuts from them. The arena's Movie Duels guests keep their characters' own
+sets and have no Form.
+
+<a id="forms-enemies-temper"></a>**Enemy Forms: Temperament** = **1 / 2 / 2 / 0 / 0 / 1 / 0** · `forms.enemies.temper`
+
+Shii-Cho **1** · Makashi **2** · Soresu **2** · Ataru **0** · Shien **0** · Niman **1** · Juyo **0**
+
+The temperament each Form suits (0 aggressive, 1 measured, 2 guarded): Shii-Cho 1, Makashi 2, Soresu 2, Ataru 0, Shien 0, Niman 1 and Juyo 0.
+
+<sub>Source: the owner's call, 2026-12-03: enemy Force users fight in the Forms. Code: `sim::combat::forms::enemy`.</sub>
+
+<a id="forms-enemies-styles"></a>**Enemy Forms: Named Characters** = **6 / 5 / 4 / 1** · `forms.enemies.styles`
+
+relentless **6** · sorcerer **5** · brute **4** · duellist **1**
+
+A named character's Form, counted from Shii-Cho as 0: a relentless one 6 (Juyo), a sorcerer 5 (Niman), a brute 4 (Shien) and a duellist 1 (Makashi).
+
+<sub>Source: the owner's call, 2026-12-03: enemy Force users fight in the Forms. Code: `sim::combat::forms::enemy`.</sub>
+
 ## <a id="ai"></a>Combat Behavior
 
 A creature's scripts decide whom it attacks and which powers, feats and items
@@ -5715,6 +6036,12 @@ rate rather than at once.
 A creature in combat decides what to do every 0.1 seconds. Each creature decides at its own moment, so a group never acts as one.
 
 <sub>Source: JA: the server frame. Code: `sim::world::minds::fight, sim::world::minds::shoot`.</sub>
+
+<a id="ai-tempo-arena-grace-ms"></a>**Arena Opening** = **2 seconds** (`2000 ms`) · `ai.tempo.arena_grace_ms`
+
+In a practice battle, the enemies hold for 2 seconds after it begins before they attack, unless one of them is struck first.
+
+<sub>Source: owner's choice. Code: `sim::world::practice`.</sub>
 
 <a id="ai-tempo-turn-rate"></a>**Melee Turn Rate** = **330°/s** · `ai.tempo.turn_rate`
 
@@ -5987,17 +6314,23 @@ A parried blow changes Aggression by -1.
 
 <sub>Source: JA. Code: `sim::combat::pace::Pace::events`.</sub>
 
-<a id="ai-blades-events-cut-odds"></a>**Lightsaber Hit: Chance** = **1** · `ai.blades.events.cut_odds`
+<a id="ai-blades-events-cut-odds"></a>**Lightsaber Hit: Chance** = **0** · `ai.blades.events.cut_odds`
 
-When a lightsaber hits a creature, its Aggression falls 1 time in 1 + 1.
+When a lightsaber hits a creature, its Aggression falls 1 time in 0 + 1.
 
-<sub>Source: JA: a Jedi NPC's reaction to pain. Code: `sim::combat::pace::Pace::events`.</sub>
+<sub>Source: JA: a Jedi NPC's reaction to pain; every hit from 2026-11-29, the owner's call: a duel swings back and forth. Code: `sim::combat::pace::Pace::events`.</sub>
 
 <a id="ai-blades-events-cut"></a>**Lightsaber Hit** = **-1** · `ai.blades.events.cut`
 
 A lightsaber hit changes Aggression by -1.
 
 <sub>Source: JA: a Jedi NPC's reaction to pain. Code: `sim::combat::pace::Pace::events`.</sub>
+
+<a id="ai-blades-events-landed"></a>**Blow Landed** = **1** · `ai.blades.events.landed`
+
+When a blow lands on a creature's enemy, the creature's Aggression changes by +1: it presses while it is winning.
+
+<sub>Source: the owner's call, 2026-11-29: momentum in a duel. Code: `sim::combat::pace::Pace::events`.</sub>
 
 <a id="ai-blades-events-hurt"></a>**Other Damage** = **1** · `ai.blades.events.hurt`
 
@@ -6317,11 +6650,11 @@ The change is to whether it reacts at all (a parry or a step aside); whether a b
 
 <sub>Source: ours; the owner's goal of better enemy AI, 2026-11-09. Code: `sim::combat::pace::Pace::evade`.</sub>
 
-<a id="ai-blades-skill-parry-hold"></a>**Skill: Holding a Parry** = **×10 / ×10 / ×10 / ×30** (`×10 / 10 / 10 / 30`) · `ai.blades.skill.parry_hold`
+<a id="ai-blades-skill-parry-hold"></a>**Skill: Holding a Parry** = **×15 / ×20 / ×30 / ×35** (`×15 / 20 / 30 / 35`) · `ai.blades.skill.parry_hold`
 
-recruit **×10** · soldier **×10** · fencer **×10** · master **×30**
+recruit **×15** · soldier **×20** · fencer **×30** · master **×35**
 
-A hostile creature holds a parry for a tenth of this many times the ordinary parry: a master holds its blade up ×30 tenths as long, through more of the blow it answers.
+A creature holds a parry for a tenth of this many times the ordinary parry, so its blade stays up through the blow it answers: a recruit ×15 tenths, a master ×35. A party member holds it as a fencer does.
 
 A creature holding a parry does not attack, and turns blows and bolts in its arc as any blade not swinging does; whether a blow gets through stays the ordinary attack roll against Defence.
 
@@ -6343,11 +6676,128 @@ Within striking range a recruit attacks on 55% of its beats and a soldier on 80%
 
 <sub>Source: ours; the owner's goal of better enemy AI, 2026-11-09. Code: `sim::combat::pace::Pace::presses`.</sub>
 
+<a id="ai-blades-skill-recover"></a>**Skill: Keeping Its Head When Hurt** = **15% / 35% / 60% / 85%** (`15 / 35 / 60 / 85%`) · `ai.blades.skill.recover`
+
+recruit **15%** · soldier **35%** · fencer **60%** · master **85%**
+
+A creature hurt in a melee fight starts no attack until its pain is over. A recruit keeps its head 15% of the time, a soldier 35%, a fencer 60% and a master 85%: it backs away from its enemy and may step aside until the pain is over. Otherwise it stands where it is. A party member fences as a fencer. A fencer or a master also strikes back at once after it parries a blow.
+
+<sub>Source: the owner's call, 2026-11-29, after JA's Jedi, which think through their pain. Code: `sim::combat::pace::Pace::decide`.</sub>
+
 <a id="ai-blades-skill-beat-ms"></a>**Skill: Beat** = **0.6 seconds** (`600 ms`) · `ai.blades.skill.beat_ms`
 
 A creature's beat lasts 0.6 seconds: on each one it either presses its attack or hesitates.
 
 <sub>Source: ours; the owner's goal of better enemy AI, 2026-11-09. Code: `sim::combat::pace::Pace::presses`.</sub>
+
+#### <a id="ai-blades-styles"></a>Great Duellists
+
+A few named characters fence as themselves. Darth Sion and Darth Maul are
+relentless: they never give ground and seldom reach for the Force. Darth
+Nihilus, Darth Traya, Kreia and Darth Sidious are sorcerers: they hang back
+and lean on the Force. Darth Malak, Darth Bandon and Darth Vader are brutes:
+they press, strong and plain. Revan, Bastila, Atris, Count Dooku, Yoda and
+Vandar are duellists: they fence with care and parry well. A style changes
+what a character decides, never its attack rolls, damage or Defence.
+
+<a id="ai-blades-styles-temper"></a>**Style: Temperament** = **0 / 2 / 0 / 1** · `ai.blades.styles.temper`
+
+relentless **0** · sorcerer **2** · brute **0** · duellist **1**
+
+A named character has its style's temperament, whatever its life would have drawn (0 aggressive, 1 measured, 2 guarded): a relentless one 0, a sorcerer 2, a brute 0 and a duellist 1.
+
+<sub>Source: the owner's call, 2026-11-29: named bosses fight as themselves. Code: `sim::combat::pace::Character`.</sub>
+
+<a id="ai-blades-styles-floor"></a>**Style: Least Aggression** = **3 / 0 / 1 / 0** · `ai.blades.styles.floor`
+
+relentless **3** · sorcerer **0** · brute **1** · duellist **0**
+
+A relentless character's least Aggression is 3 higher than anyone's, so it never backs away; a brute's is 1 higher.
+
+<sub>Source: the owner's call, 2026-11-29. Code: `sim::combat::pace::Pace::bounds`.</sub>
+
+<a id="ai-blades-styles-press"></a>**Style: Most Aggression** = **1 / -6 / 1 / 0** · `ai.blades.styles.press`
+
+relentless **1** · sorcerer **-6** · brute **1** · duellist **0**
+
+The most Aggression a relentless character or a brute can reach is 1 higher than anyone's. A sorcerer's changes by -6, so it never closes in of its own accord: it holds its distance and lets its enemy come.
+
+<sub>Source: the owner's call, 2026-11-29. Code: `sim::combat::pace::Pace::bounds`.</sub>
+
+<a id="ai-blades-styles-parry"></a>**Style: Answering a Blade** = **0% / 5% / -5% / 15%** (`0 / 5 / -5 / 15%`) · `ai.blades.styles.parry`
+
+relentless **0%** · sorcerer **5%** · brute **-5%** · duellist **15%**
+
+A duellist's chance to answer an incoming blade changes by 15%, a sorcerer's by 5% and a brute's by -5%.
+
+<sub>Source: the owner's call, 2026-11-29. Code: `sim::combat::pace::Pace::evade`.</sub>
+
+<a id="ai-blades-styles-cast-wait"></a>**Style: Wait Between Powers** = **130% / 70% / 100% / 100%** (`130 / 70 / 100 / 100%`) · `ai.blades.styles.cast_wait`
+
+relentless **130%** · sorcerer **70%** · brute **100%** · duellist **100%**
+
+Choosing its own powers, a sorcerer waits 70% as long between them as anyone and a relentless character 130%.
+
+<sub>Source: the owner's call, 2026-11-29. Code: `sim::world::minds`.</sub>
+
+#### <a id="ai-blades-temper"></a>Temperament
+
+No two creatures fence alike. Each is aggressive, measured or guarded for
+as long as it lives: an aggressive one presses on more of its beats and
+answers fewer incoming blades, a guarded one the reverse, and it holds its
+parry longer. Temperament changes what a creature decides, never its attack
+rolls, damage or Defence. Party members have temperaments too.
+
+<a id="ai-blades-temper-attack-share"></a>**Temperament: Pressing** = **10% / 0% / -20%** (`10 / 0 / -20%`) · `ai.blades.temper.attack_share`
+
+aggressive **10%** · measured **0%** · guarded **-20%**
+
+The share of its beats a creature attacks on changes by 10% for an aggressive one and -20% for a guarded one.
+
+<sub>Source: owner's request, 2026-11-28: fighters should not all follow one script. Code: `sim::combat::pace::Pace::presses`.</sub>
+
+<a id="ai-blades-temper-parry"></a>**Temperament: Answering a Blade** = **-10% / 0% / 10%** (`-10 / 0 / 10%`) · `ai.blades.temper.parry`
+
+aggressive **-10%** · measured **0%** · guarded **10%**
+
+A creature's chance to answer an incoming blade changes by -10% for an aggressive one and 10% for a guarded one.
+
+<sub>Source: owner's request, 2026-11-28. Code: `sim::combat::pace::Pace::evade`.</sub>
+
+<a id="ai-blades-temper-parry-hold"></a>**Temperament: Holding a Parry** = **8 tenths / 10 tenths / 13 tenths** (`8 / 10 / 13 tenths`) · `ai.blades.temper.parry_hold`
+
+aggressive **8 tenths** · measured **10 tenths** · guarded **13 tenths**
+
+A creature holds its parry for 8 tenths tenths of its usual time when aggressive and 13 tenths tenths when guarded.
+
+<sub>Source: owner's request, 2026-11-28. Code: `sim::combat::pace::Pace::parry`.</sub>
+
+#### <a id="ai-blades-awareness"></a>Watching Its Back
+
+A creature that chooses its own enemy does not keep to one while another
+cuts at it: a hostile within 2.8 meters that has it for
+its target becomes its enemy when the one it was fighting is not attacking
+it, or stands at least 1 meter farther off. A player
+names no target: a player in a fight has for its target the creature it
+faces. Creatures a script directs keep the enemy their script names.
+
+<a id="ai-blades-awareness-reach"></a>**Awareness Reach** = **2.8 meters** (`110 units`) · `ai.blades.awareness.reach`
+
+A creature notices an attacker other than its enemy within 2.8 meters.
+
+<sub>Source: owner's request, 2026-11-28: a fighter should not ignore one swinging at its back. Code: `sim::world::minds::think`.</sub>
+
+<a id="ai-blades-awareness-nearer"></a>**Awareness Margin** = **1 meter** (`40 units`) · `ai.blades.awareness.nearer`
+
+It leaves an enemy that is attacking it only for one at least 1 meter nearer.
+
+<sub>Source: owner's request, 2026-11-28. Code: `sim::world::minds::think`.</sub>
+
+<a id="ai-blades-awareness-facing"></a>**Awareness Facing** = **×0.7** · `ai.blades.awareness.facing`
+
+A fighting player is on a creature that lies within a cosine of ×0.7 of where the player faces.
+
+<sub>Source: owner's report, 2026-12-05: Nihilus ignored the player cutting at him. Code: `sim::world::minds::think`.</sub>
 
 #### <a id="ai-blades-crowd"></a>Taking Turns
 
@@ -6522,6 +6972,30 @@ least **3 seconds** · most **7 seconds**
 Every 3 seconds to 7 seconds, a creature checks that it can see its target. If it cannot, it moves to a spot that can.
 
 <sub>Source: JA: stormtroopers' AI. Code: `sim::world::minds::shoot`.</sub>
+
+<a id="ai-gunners-move-chance"></a>**Changing Position** = **60%** · `ai.gunners.move_chance`
+
+Each time a gunner checks its sight of its target and still sees it, it moves to another firing position 60% of the time, a covered one first, no farther than 16 metres away. It fires on the way while it sees its target. A gunner in a scene holds its ground.
+
+<sub>Source: the owner's playtest, 2026-11-29, after JA's troopers, which change their combat points: gunners stood where a fight began until it ended. Code: `sim::world::minds::shoot`.</sub>
+
+<a id="ai-gunners-move-hurt-chance"></a>**Changing Position: Hurt** = **85%** · `ai.gunners.move_hurt_chance`
+
+A gunner hurt within the last 3 seconds moves to another firing position 85% of the time instead.
+
+<sub>Source: ours. Code: `sim::world::minds::shoot`.</sub>
+
+<a id="ai-gunners-hurt-ms"></a>**Changing Position: Lately Hurt** = **3 seconds** (`3000 ms`) · `ai.gunners.hurt_ms`
+
+A gunner counts as lately hurt for 3 seconds after a flinch.
+
+<sub>Source: ours. Code: `sim::world::minds::shoot`.</sub>
+
+<a id="ai-gunners-move-max-m"></a>**Changing Position: Farthest** = **16 m** · `ai.gunners.move_max_m`
+
+A gunner changing position looks no farther than 16 metres away.
+
+<sub>Source: ours. Code: `sim::world::minds::shoot`.</sub>
 
 <a id="ai-gunners-settle-ms"></a>**Firing Delay** = **0.25 seconds / 0.5 seconds** (`250 / 500 ms`) · `ai.gunners.settle_ms`
 
@@ -6717,17 +7191,87 @@ A creature with a melee weapon more than 2.4 meters from its target closes from 
 
 <sub>Source: ours. Code: `sim::world::minds::engage`.</sub>
 
-<a id="minds-tasks-sprint-from"></a>**Blade Out: Running Distance** = **16.3 meters** (`640 units`) · `minds.tasks.sprint_from`
+<a id="minds-tasks-wind-ms"></a>**Sprint Wind** = **4 seconds** (`4000 ms`) · `minds.tasks.wind_ms`
 
-A creature or party member with a lightsaber or melee weapon out walks, swinging or not, as the player does. It runs to close a gap wider than 16.3 meters.
+With a lightsaber or melee weapon out, the player, a creature or a party member walks, swinging or not. Each can sprint for 4 seconds on a full wind.
 
-<sub>Source: ours, after Movie Duels' walking duellists. Code: `sim::world::minds::think`.</sub>
+The wind starts to come back 1 second after a sprint ends and is whole again in 5 seconds. One that ran its wind out walks until 0.25 of it is back. With the Walk in Melee Combat option off, the player, creatures and party members all run with a blade out instead, and no wind is spent.
+
+<sub>Source: ours, after Movie Duels' walking duellists and fuelled sprint. Code: `sim::combat::ai::Wind`.</sub>
+
+<a id="minds-tasks-wind-rest-ms"></a>**Sprint Wind: Rest** = **1 second** (`1000 ms`) · `minds.tasks.wind_rest_ms`
+
+The wind starts to come back 1 second after a sprint ends.
+
+<sub>Source: ours. Code: `sim::combat::ai::Wind`.</sub>
+
+<a id="minds-tasks-wind-recover-ms"></a>**Sprint Wind: Recovery** = **5 seconds** (`5000 ms`) · `minds.tasks.wind_recover_ms`
+
+A spent wind is whole again after 5 seconds of rest.
+
+<sub>Source: ours. Code: `sim::combat::ai::Wind`.</sub>
+
+<a id="minds-tasks-wind-again"></a>**Sprint Wind: Sprinting Again** = **0.25** · `minds.tasks.wind_again`
+
+One that ran its wind out sprints again once 0.25 of it is back.
+
+<sub>Source: ours. Code: `sim::combat::ai::Wind`.</sub>
+
+<a id="minds-tasks-dash-look-ms"></a>**Sprint: Looking for a Chance** = **1 second** (`1000 ms`) · `minds.tasks.dash_look_ms`
+
+A creature or party member with a lightsaber or melee weapon out sprints at an enemy with a ranged weapon whenever it has the wind. Against any other enemy out of its reach it looks for a chance to sprint in every 1 second.
+
+An opening is an enemy that is stunned, fights someone else, has its back to the creature, or is getting away from it faster than 150 units a second. Seeing one, it sprints in 0.6 of the time; seeing none, 0.1 of the time. It begins a sprint only with enough wind for the one it has in mind, which differs from look to look, and sprints until the enemy is within its reach or its wind is out, then walks again.
+
+<sub>Source: the owner's call, 2026-11-29: creatures sprint by opportunity and chance, never on a fixed beat. Code: `sim::world::minds::dashes`.</sub>
+
+<a id="minds-tasks-dash-opening"></a>**Sprint: Chance at an Opening** = **0.6** · `minds.tasks.dash_opening`
+
+Seeing an opening, a creature sprints in 0.6 of the time.
+
+<sub>Source: ours. Code: `sim::world::minds::dashes`.</sub>
+
+<a id="minds-tasks-dash-chance"></a>**Sprint: Chance without an Opening** = **0.1** · `minds.tasks.dash_chance`
+
+Seeing no opening, a creature still sprints in 0.1 of the time.
+
+<sub>Source: ours. Code: `sim::world::minds::dashes`.</sub>
 
 <a id="minds-tasks-sprint-after"></a>**Blade Out: Running After** = **3.8 meters per second** (`150 units/s`) · `minds.tasks.sprint_after`
 
-A creature or party member with a lightsaber or melee weapon out runs after a target that is getting away from it faster than 150 units a second, a little over a walk.
+An enemy getting away from a creature faster than 150 units a second, a little over a walk, is an opening to sprint after it.
 
-<sub>Source: ours. Code: `sim::world::minds::think`.</sub>
+<sub>Source: ours. Code: `sim::world::minds::dashes`.</sub>
+
+<a id="minds-tasks-aloft-above"></a>**Enemy in the Air** = **1.6 meters** (`64 units`) · `minds.tasks.aloft_above`
+
+A creature or party member with a lightsaber or melee weapon treats an enemy off the ground and more than 1.6 meters above it as out of its blade's reach. It faces that enemy, so its Force powers and a thrown lightsaber go where it looks, backs out from under one nearer than 4.1 meters, closes on one farther than 9.1 meters, and steps to one side or the other while it waits. Once the enemy is down it fights as usual.
+
+<sub>Source: the owner's playtest, 2026-11-29: a Jedi stood under Boba Fett and did nothing. Code: `sim::world::minds::fight`.</sub>
+
+<a id="minds-tasks-standoff-near"></a>**Enemy in the Air: Too Near** = **4.1 meters** (`160 units`) · `minds.tasks.standoff_near`
+
+A creature backs out from under an enemy in the air nearer than 4.1 meters, measured along the ground.
+
+<sub>Source: ours. Code: `sim::world::minds::fight`.</sub>
+
+<a id="minds-tasks-standoff-far"></a>**Enemy in the Air: Too Far** = **9.1 meters** (`360 units`) · `minds.tasks.standoff_far`
+
+A creature closes on an enemy in the air farther than 9.1 meters, measured along the ground.
+
+<sub>Source: ours. Code: `sim::world::minds::fight`.</sub>
+
+<a id="minds-tasks-standoff-step-ms"></a>**Enemy in the Air: Step** = **1.5 seconds** (`1500 ms`) · `minds.tasks.standoff_step_ms`
+
+Facing an enemy in the air, a creature chooses anew every 1.5 seconds whether to step aside and which way.
+
+<sub>Source: ours. Code: `sim::world::minds::fight`.</sub>
+
+<a id="minds-tasks-standoff-move"></a>**Enemy in the Air: Stepping Aside** = **0.7** · `minds.tasks.standoff_move`
+
+Facing an enemy in the air, a creature steps aside 0.7 of the time and stands the rest.
+
+<sub>Source: ours. Code: `sim::world::minds::fight`.</sub>
 
 <a id="minds-tasks-flank-axis"></a>**Flanking Step** = **64** · `minds.tasks.flank_axis`
 
@@ -6808,6 +7352,12 @@ In a saber lock, a creature presses attack for 0.06 seconds, then releases for a
 
 <sub>Source: ours. Code: `sim::world::minds::think`.</sub>
 
+<a id="minds-guarding-lock-drill-tap-ms"></a>**Practice Lock Attacks** = **0.15 seconds** (`150 ms`) · `minds.guarding.lock_drill_tap_ms`
+
+The lock drill opponent presses attack for 0.15 seconds, then releases for the same interval.
+
+<sub>Source: Academy practice tuning (provisional). Code: `sim::world::minds::think`.</sub>
+
 ### <a id="minds-powers"></a>Force Powers
 
 A creature uses the power its script chooses once it is within the power's
@@ -6864,6 +7414,48 @@ Where no scripts run, a creature within range uses Force Lightning with a 0.6 ch
 
 <sub>Source: ours. Code: `sim::combat::ai::choose_power`.</sub>
 
+<a id="minds-powers-throw-chance"></a>**Thrown Lightsaber Chance** = **0.5** · `minds.powers.throw_chance`
+
+Where no scripts run, a creature that knows Throw Lightsaber throws it at an enemy in the air with a 0.5 chance each time it looks, holding the throw for 1 second.
+
+<sub>Source: the owner's call, 2026-11-29. Code: `sim::combat::ai::choose_power`.</sub>
+
+<a id="minds-powers-flurry-chance"></a>**Force Lightsabers Flurry Chance** = **0.5** · `minds.powers.flurry_chance`
+
+Where no scripts run, a creature that knows Force Lightsabers Flurry calls it, while it is not out and its Force is at least 60% of its pool, with a 0.5 chance each time it looks; its blades then fly at whatever enemy it faces within their range, volley after volley, until its Force runs out. While they are out it spends its Force on nothing else but healing itself or ending an enemy's power.
+
+<sub>Source: the owner, 2026-12-05: Darth Traya has the three Force lightsabers and her AI uses them in battle along with her other powers. Code: `sim::combat::ai::choose_power`.</sub>
+
+<a id="minds-powers-void-drain-chance"></a>**Void Drain Chance** = **0.5** · `minds.powers.void_drain_chance`
+
+Where no scripts run, a creature that knows Void Drain uses it, with an enemy within 7 m and the Force it costs, with a 0.5 chance each time it looks: the same power one who plays Darth Nihilus (Ravager) casts, at the same cost.
+
+<sub>Source: the owner, 2026-12-05: the Nihilus Ravager NPC uses the power the same way I can when I play as him, with the same animations. Code: `sim::combat::ai::choose_power`.</sub>
+
+<a id="minds-powers-flurry-pool"></a>**Force Lightsabers Flurry Pool** = **60%** · `minds.powers.flurry_pool`
+
+A creature calls Force Lightsabers Flurry only with 60% of its Force pool or more, so the blades stay out long enough to fight with.
+
+<sub>Source: the owner, 2026-12-05: Darth Traya doesn't fully use the three Force lightsabers, they just appear for a slight second or two. Code: `sim::combat::ai::choose_power`.</sub>
+
+<a id="minds-powers-throw-hold-ms"></a>**Thrown Lightsaber Hold** = **1 second** (`1000 ms`) · `minds.powers.throw_hold_ms`
+
+A creature holds a lightsaber throw for 1 second.
+
+<sub>Source: ours. Code: `sim::combat::ai::choose_power`.</sub>
+
+<a id="minds-powers-grip-chance"></a>**Choke Chance** = **0.35** · `minds.powers.grip_chance`
+
+Where no scripts run, a creature with Choke ready uses it on an enemy within reach with a 0.35 chance each time it looks, and always on one already held helpless.
+
+<sub>Source: the owner's playtest, 2026-11-29: Darth Sion choked Darth Nihilus every time the power was ready. Code: `sim::combat::ai::choose_power`.</sub>
+
+<a id="minds-powers-pressed-ms"></a>**Making Room** = **1.5 seconds** (`1500 ms`) · `minds.powers.pressed_ms`
+
+Where no scripts run, a creature hurt within the last 1.5 seconds that knows Force Push uses it first on an enemy within 4.9 meters, to make room.
+
+<sub>Source: the owner's call, 2026-11-29. Code: `sim::combat::ai::choose_power`.</sub>
+
 <a id="minds-powers-push-within"></a>**Force Push Range** = **4.9 meters** (`192 units`) · `minds.powers.push_within`
 
 Where no scripts run, a creature pushes an enemy within 4.9 meters.
@@ -6881,6 +7473,18 @@ Where no scripts run, a creature uses Slow, Affliction or Plague on a living ene
 Where no scripts run, a creature uses Force Suppression or Force Breach on an enemy with a power it can cancel with a 0.5 chance each time it looks.
 
 <sub>Source: ours. Code: `sim::combat::ai::choose_power`.</sub>
+
+<a id="minds-powers-flame-chance"></a>**Flamethrower Chance** = **0.04** · `minds.powers.flame_chance`
+
+Where a creature chooses for itself, one that carries a wrist flamethrower uses it on an enemy within 4 meters with a 0.04 chance each time it looks, so it mostly keeps to its weapons.
+
+<sub>Source: ours, 2026-11-23: the owner wants it used at close range but not constantly. Code: `sim::combat::ai::choose_power`.</sub>
+
+<a id="minds-powers-flame-reach-m"></a>**Flamethrower Use Range** = **4 m** · `minds.powers.flame_reach_m`
+
+A computer-controlled fighter only uses its wrist flamethrower on an enemy within 4 meters.
+
+<sub>Source: ours, 2026-11-23: the owner's 'at close range'. Code: `sim::combat::ai::choose_power`.</sub>
 
 <a id="minds-powers-buff-chance"></a>**Protective Power Chance** = **0.3** · `minds.powers.buff_chance`
 
@@ -6996,6 +7600,47 @@ A missed shot in a cutscene flies 0.3 meters above its target's chest.
 A shot a cutscene fires at a door or placeable is aimed 0.6 meters above where it stands.
 
 <sub>Source: ours [verify: where KOTOR's bolt meets a placeable]. Code: `sim::world::minds::think`.</sub>
+
+### <a id="minds-jetpack"></a>Jetpack Fliers
+
+A computer-controlled fighter wearing a jetpack flies in bursts while it
+fights. It first stays on the ground for a while, then jumps, switches the
+jetpack on and rises to hover over its enemy, moving and shooting as it
+would on foot. When its flying time is up it sinks back to the ground,
+recharges, and takes off again. A player's jetpack has no such limit.
+
+The times are JA's Boba Fett's. Each flight and each recharge is rolled
+anew, counted from the moment the fighter became aware of its enemy.
+
+<a id="minds-jetpack-fly-min-ms"></a>**Shortest Flight** = **3 seconds** (`3000 ms`) · `minds.jetpack.fly_min_ms`
+
+A computer-controlled jetpack flight lasts at least 3 seconds.
+
+<sub>Source: JA: Boba Fett's flight time (AI_BobaFett.cpp). Code: `sim::combat::flier::steer`.</sub>
+
+<a id="minds-jetpack-fly-max-ms"></a>**Longest Flight** = **10 seconds** (`10000 ms`) · `minds.jetpack.fly_max_ms`
+
+A computer-controlled jetpack flight lasts at most 10 seconds.
+
+<sub>Source: JA: Boba Fett's flight time (AI_BobaFett.cpp). Code: `sim::combat::flier::steer`.</sub>
+
+<a id="minds-jetpack-rest-min-ms"></a>**Shortest Recharge** = **8 seconds** (`8000 ms`) · `minds.jetpack.rest_min_ms`
+
+Between flights a computer-controlled jetpack recharges on the ground for at least 8 seconds.
+
+<sub>Source: the owner, 2026-12-04: eight seconds on the ground before it can take off again (JA's Boba Fett rested 1 to 5). Code: `sim::combat::flier::steer`.</sub>
+
+<a id="minds-jetpack-rest-max-ms"></a>**Longest Recharge** = **8 seconds** (`8000 ms`) · `minds.jetpack.rest_max_ms`
+
+Between flights a computer-controlled jetpack recharges on the ground for at most 8 seconds.
+
+<sub>Source: the owner, 2026-12-04: eight seconds on the ground before it can take off again (JA's Boba Fett rested 1 to 5). Code: `sim::combat::flier::steer`.</sub>
+
+<a id="minds-jetpack-hover-m"></a>**Hover Height** = **3 m** · `minds.jetpack.hover_m`
+
+A computer-controlled flier rises until it is 3 meters above its enemy's feet, and hovers there.
+
+<sub>Source: ours, 2026-11-23; for the owner to judge. Code: `sim::combat::flier::steer`.</sub>
 
 ## <a id="encounters"></a>Encounters
 
@@ -7765,6 +8410,62 @@ A punch strikes only an opponent in front of the attacker, where the cosine of t
 
 <sub>Source: ours. Code: `sim::world::strikes::in_front`.</sub>
 
+### <a id="creatures-sion"></a>Darth Sion (Undying)
+
+Each return costs a real character level, lowering his combat values. The final defeat ends his fight.
+
+<a id="creatures-sion-returns"></a>**Regenerations per fight** = **2** · `creatures.sion.returns`
+
+Regenerations per fight is 2 in this practice encounter.
+
+<sub>Source: Academy encounter tuning (provisional). Code: `sim::practice::bosses`.</sub>
+
+<a id="creatures-sion-rage-ms"></a>**Regeneration rage** = **1.5 seconds** (`1500 ms`) · `creatures.sion.rage_ms`
+
+At the blow that would end him his wounds close at once, in Dark Regenerate's light, and he rages for 1500 ms, striking no blow and taking no harm meanwhile. A played Darth Sion (Undying) regenerates by his own Dark Regenerate power instead, as many times, at no loss of level.
+
+<sub>Source: KOTOR II's Sion fight (k_sion_ud): ActionPlayAnimation(41, 1.0, 1.5). Code: `sim::practice::bosses`.</sub>
+
+### <a id="creatures-nihilus"></a>Darth Nihilus (Ravager)
+
+He drains by Void Drain, the power one who plays him casts, and the vitality it takes from opponents strengthens his saber and Force abilities.
+
+<a id="creatures-nihilus-growth-hp"></a>**Vitality required for a growth stack** = **12 HP** · `creatures.nihilus.growth_hp`
+
+Vitality required for a growth stack is 12 HP in this practice encounter.
+
+<sub>Source: Academy encounter tuning (provisional). Code: `sim::practice::bosses`.</sub>
+
+<a id="creatures-nihilus-stack-cap"></a>**Maximum growth stacks** = **8** · `creatures.nihilus.stack_cap`
+
+Maximum growth stacks is 8 in this practice encounter.
+
+<sub>Source: Academy encounter tuning (provisional). Code: `sim::practice::bosses`.</sub>
+
+<a id="creatures-nihilus-attack-per-stack"></a>**Base attack gained per stack** = **1** · `creatures.nihilus.attack_per_stack`
+
+Base attack gained per stack is 1 in this practice encounter.
+
+<sub>Source: Academy encounter tuning (provisional). Code: `sim::practice::bosses`.</sub>
+
+<a id="creatures-nihilus-strength-per-stack"></a>**Strength gained per stack** = **1** · `creatures.nihilus.strength_per_stack`
+
+Strength gained per stack is 1 in this practice encounter.
+
+<sub>Source: Academy encounter tuning (provisional). Code: `sim::practice::bosses`.</sub>
+
+<a id="creatures-nihilus-wisdom-per-stack"></a>**Wisdom gained per stack** = **1** · `creatures.nihilus.wisdom_per_stack`
+
+Wisdom gained per stack is 1 in this practice encounter.
+
+<sub>Source: Academy encounter tuning (provisional). Code: `sim::practice::bosses`.</sub>
+
+<a id="creatures-nihilus-range-m"></a>**Void Drain range** = **7 m** · `creatures.nihilus.range_m`
+
+Void Drain reaches every enemy within 7 m of its caster.
+
+<sub>Source: Academy encounter tuning (provisional). Code: `sim::practice::bosses`.</sub>
+
 ## <a id="downed"></a>Falling and Reviving
 
 A party member reduced to 0 vitality points falls unconscious instead of
@@ -8286,6 +8987,136 @@ Running, jumping, crouching, rolling and falling. In combat, a character runs
 at 6.4 meters per second. Outside combat, it walks and runs at its
 own speeds instead.
 
+### <a id="movement-exploration-swoop"></a>Exploration Swoop
+
+The pilot steers and accelerates the swoop they called. It rides wherever the level has ground under it, on the walking paths or off them, slides along a wall it meets at a glance, and is never held from braking, backing or going on by a turn the level refuses.
+
+<a id="movement-exploration-swoop-speed"></a>**Cruising speed** = **7.6 m/s** · `movement.exploration_swoop.speed`
+
+Full throttle on an exploration swoop reaches 7.6 m/s.
+
+<sub>Source: KOTOR Academy: exploration vehicle tuning. Code: `sim::swoop::Bike::drive`.</sub>
+
+<a id="movement-exploration-swoop-boost-speed"></a>**Boost speed** = **16 m/s** · `movement.exploration_swoop.boost_speed`
+
+Holding attack (either one) with the throttle open is the boost: it raises the full-throttle limit to 16 m/s for as long as it is held.
+
+<sub>Source: KOTOR Academy: exploration vehicle tuning. Code: `sim::swoop::Bike::drive`.</sub>
+
+<a id="movement-exploration-swoop-fly"></a>**Flying height** = **12 m** · `movement.exploration_swoop.fly`
+
+Holding jump lifts the vehicle up to 12 m over the ground under it and holds it there, over walls, trees and people; let go, it settles again. A walking pace asked of it (the walk key, or a lit blade's walk) is full throttle and full steering: a bike has no gait.
+
+<sub>Source: the owner's playtest, 2026-12-04: it did not fly upward at all, and a lit lightsaber halved its speed and steering. Code: `sim::swoop::Bike::drive`.</sub>
+
+<a id="movement-exploration-swoop-ascent"></a>**Climbing height** = **12 m** · `movement.exploration_swoop.ascent`
+
+With jump held, a bank, a ledge or a wall in its way is climbed: it is carried up as far as 12 m over the ground it is above, and goes on over the top where the level has ground there. Let go, it stays below its hover lift.
+
+<sub>Source: the owner's playtest, 2026-12-04: it could not get up onto Dantooine's raised grassland. Code: `sim::swoop::Bike::drive`.</sub>
+
+<a id="movement-exploration-swoop-waits"></a>**Parked wait** = **180 s** · `movement.exploration_swoop.waits`
+
+The swoop is called from the item wheel, on any ground with room for it, in bounds or out, and is berthed beside the leader. Parked, it waits 180 s for its rider and then leaves; it also leaves when the party goes to another area. It is called again the same way.
+
+<sub>Source: the owner's playtest, 2026-12-04: the swoop is to be spawned, and to disappear three minutes after its rider gets off. Code: `sim::swoop::steer`.</sub>
+
+<a id="movement-exploration-swoop-stand-off"></a>**Climbing stand-off** = **2 m** · `movement.exploration_swoop.stand_off`
+
+With jump held it begins to climb a bank 2 m before reaching it, clear of a lip overhanging the bank's face; already under such a lip, it draws back from the face until the way up is clear.
+
+<sub>Source: the owner's playtest, 2026-12-04: Dantooine's banks overhang their own faces. Code: `sim::swoop::Bike::drive`.</sub>
+
+<a id="movement-exploration-swoop-beside"></a>**Ground beside** = **1.5 m** · `movement.exploration_swoop.beside`
+
+A called swoop is put on ground up to 1.5 m over or under its caller's feet, and its rider gets off onto ground that near its own.
+
+<sub>Source: the owner's playtest, 2026-12-04: it is to be called and parked anywhere, out of bounds too. Code: `sim::swoop::steer`.</sub>
+
+<a id="movement-exploration-swoop-lost-below"></a>**Fall out of the level** = **15 m** · `movement.exploration_swoop.lost_below`
+
+A player's own character walks out of bounds too: only what the level draws stops it. Falling there with nothing of the level under it, it is set back on the nearest walking floor once it is 15 m below that floor.
+
+<sub>Source: the owner's playtest, 2026-12-04: the player is to travel out of bounds as the swoop does. Code: `sim::world::movement`.</sub>
+
+<a id="movement-exploration-swoop-acceleration"></a>**Acceleration** = **14 m/s²** · `movement.exploration_swoop.acceleration`
+
+Throttle adds up to 14 m/s².
+
+<sub>Source: KOTOR Academy: exploration vehicle tuning. Code: `sim::swoop::Bike::drive`.</sub>
+
+<a id="movement-exploration-swoop-coast"></a>**Coasting deceleration** = **5 m/s²** · `movement.exploration_swoop.coast`
+
+Releasing the throttle slows the vehicle by 5 m/s².
+
+<sub>Source: KOTOR Academy: exploration vehicle tuning. Code: `sim::swoop::Bike::drive`.</sub>
+
+<a id="movement-exploration-swoop-braking"></a>**Braking deceleration** = **20 m/s²** · `movement.exploration_swoop.braking`
+
+Holding back slows the vehicle by 20 m/s².
+
+<sub>Source: KOTOR Academy: exploration vehicle tuning. Code: `sim::swoop::Bike::drive`.</sub>
+
+<a id="movement-exploration-swoop-reverse-speed"></a>**Reverse speed** = **2.5 m/s** · `movement.exploration_swoop.reverse_speed`
+
+Holding back on a stopped vehicle backs it away at up to 2.5 m/s; on a moving one it brakes first.
+
+<sub>Source: the owner's playtest, 2026-12-03: a wedged rider could not back out. Code: `sim::swoop::Bike::drive`.</sub>
+
+<a id="movement-exploration-swoop-lift"></a>**Hover lift** = **1.2 m** · `movement.exploration_swoop.lift`
+
+The hover field raises the vehicle up to 1.2 m over the ground beneath it to clear a kerb, a low wall or a rise ahead, at any speed. Somebody standing inside its hull does not hold it.
+
+<sub>Source: the owner's playtest, 2026-12-03: the vehicle could not rise a little or leave the paths. Code: `sim::swoop::Bike::drive`.</sub>
+
+<a id="movement-exploration-swoop-rise"></a>**Hover rise speed** = **6 m/s** · `movement.exploration_swoop.rise`
+
+The field lifts the vehicle at 6 m/s; it keeps its speed while it rises.
+
+<sub>Source: KOTOR Academy: exploration vehicle tuning. Code: `sim::swoop::Bike::drive`.</sub>
+
+<a id="movement-exploration-swoop-sink"></a>**Hover settling speed** = **5 m/s** · `movement.exploration_swoop.sink`
+
+Clear of what it rose over, or past a ledge, the vehicle settles at 5 m/s.
+
+<sub>Source: KOTOR Academy: exploration vehicle tuning. Code: `sim::swoop::Bike::drive`.</sub>
+
+<a id="movement-exploration-swoop-drop"></a>**Hover reach** = **12 m** · `movement.exploration_swoop.drop`
+
+The field finds ground up to 12 m below the vehicle: it floats down a ledge that deep (as deep as the bank it may climb, so it comes down what it went up), and stops at the edge of a deeper one or of open air.
+
+<sub>Source: KOTOR Academy: exploration vehicle tuning. Code: `sim::swoop::Bike::drive`.</sub>
+
+<a id="movement-exploration-swoop-climb"></a>**Hover climb** = **0.75** · `movement.exploration_swoop.climb`
+
+As it goes the field follows ground that rises up to 0.75 of a metre for each metre travelled. A sharper step is lifted over, or stops it.
+
+<sub>Source: KOTOR Academy: exploration vehicle tuning. Code: `sim::swoop::Bike::drive`.</sub>
+
+<a id="movement-exploration-swoop-turn-rate"></a>**Steering rate** = **150 degrees/s** · `movement.exploration_swoop.turn_rate`
+
+Steering at cruising speed turns the vehicle at up to 150 degrees/s.
+
+<sub>Source: KOTOR Academy: exploration vehicle tuning. Code: `sim::swoop::Bike::drive`.</sub>
+
+<a id="movement-exploration-swoop-model-scale"></a>**Taris swoop scale for exploration** = **0.68** · `movement.exploration_swoop.model_scale`
+
+The installed racing model and its collision hull are drawn at 0.68 scale in pedestrian areas.
+
+<sub>Source: KOTOR Academy: exploration vehicle tuning. Code: `sim::swoop::hull_part`.</sub>
+
+<a id="movement-exploration-swoop-hover-height"></a>**Taris swoop hover height** = **0.38 m** · `movement.exploration_swoop.hover_height`
+
+The bike hovers 0.38 m over its floor contact.
+
+<sub>Source: KOTOR Academy: exploration vehicle tuning. Code: `sim::swoop::hull_part`.</sub>
+
+<a id="movement-exploration-swoop-parked-turn-share"></a>**Low-speed steering share** = **0.75** · `movement.exploration_swoop.parked_turn_share`
+
+Even at a stop the rider can turn safely at 0.75 of the cruising steering rate.
+
+<sub>Source: KOTOR Academy: exploration vehicle tuning. Code: `sim::swoop::Bike::drive`.</sub>
+
 ### <a id="movement-ground"></a>On the Ground
 
 On the ground, friction slows a character and its movement speeds it up.
@@ -8438,6 +9269,52 @@ A character's feet are at -0.61 meters from its center.
 A standing character's top is 1 meter above its center. It needs that much room to stand up.
 
 <sub>Source: JA: the body box. Code: `collision::player::STAND_HEIGHT`.</sub>
+
+### <a id="movement-jetpack"></a>Jetpack
+
+A fighter wearing a jetpack switches it on by pressing [Jump] again while
+in the air. It then flies: gravity no longer pulls it down, the movement
+keys carry it along the way it faces, [Jump] held lifts it and [Crouch]
+held lowers it. Touching ground it can stand on switches the jetpack off,
+as does dying or being knocked down. It flies only over walkable ground and
+only up to a ceiling above it.
+
+The jetpack is Jango and Boba Fett's in the practice arena and the Fett
+armours' (`ka_fett_jango`, `ka_fett_boba`) anywhere, flown as JA's Boba Fett
+flies (the owner's answers of 2026-11-22 and 2026-11-23). A flying fighter is hit,
+shot and affected by powers as any other: a blade or a fist must reach it.
+
+<a id="movement-jetpack-accelerate"></a>**Jetpack Thrust** = **8** · `movement.jetpack.accelerate`
+
+In flight, a fighter gathers at most 8 times its intended speed each second.
+
+<sub>Source: JA: flight acceleration (pm_flyaccelerate). Code: `sim::motion::Move::fly_move`.</sub>
+
+<a id="movement-jetpack-friction"></a>**Jetpack Drag** = **4** · `movement.jetpack.friction`
+
+In flight, a fighter loses 4 times its speed each second, so it drifts to a hover once the keys are let go.
+
+JA's flying friction is 1: a body let go coasts some six metres. This is four times it, so a let-go flier stops within a metre and a half.
+
+<sub>Source: our tuning of JA's flying friction, 2026-11-22; for the owner to judge. Code: `sim::motion::Move::fly_move`.</sub>
+
+<a id="movement-jetpack-lift-share"></a>**Jetpack Climb** = **×1** · `movement.jetpack.lift_share`
+
+[Jump] or [Crouch] held in flight counts 1 times as much as a movement key held fully: the jetpack climbs and sinks at up to its wearer's running speed.
+
+<sub>Source: JA: a flying body's up and down keys. Code: `sim::motion::Move::fly_move`.</sub>
+
+<a id="movement-jetpack-lean-speed"></a>**Jetpack Lean** = **3.8 meters per second** (`150 units/s`) · `movement.jetpack.lean_speed`
+
+Flying faster than 3.8 meters per second along the ground, a fighter leans into its flight; slower, it hangs upright.
+
+<sub>Source: JA: the leap a Force jump shows above this speed. Code: `sim::motion::Move::fly_legs`.</sub>
+
+<a id="movement-jetpack-ceiling-m"></a>**Jetpack Ceiling** = **7 m** · `movement.jetpack.ceiling_m`
+
+A jetpack flies only over ground a fighter could walk on, and no higher than 7 meters above it. It cannot carry its wearer out of the level or across a gap with no floor.
+
+<sub>Source: the owner's answer of 2026-11-23: fly whenever, stay in bounds, 6 to 8 meters. Code: `sim::walk::keep_flight_in`.</sub>
 
 ### <a id="movement-keys"></a>Controls
 
@@ -9162,6 +10039,18 @@ crosshair leaves it.
 An object can be targeted from up to 10 meters away.
 
 <sub>Source: ours (measured on Taris). Code: `sim::target::pick`.</sub>
+
+<a id="targeting-pick-past-placeable"></a>**Sight Past Objects** = **0.25 m** · `targeting.pick.past_placeable`
+
+A placed object never hides a target behind or inside it: sight carries on 0.25 meters past where it met the object. Walls and shut doors still block.
+
+<sub>Source: ours (KOTOR targets through placeables). Code: `sim::target::in_sight`.</sub>
+
+<a id="targeting-pick-set-in"></a>**Sight Into A Wall's Face** = **0.1 m** · `targeting.pick.set_in`
+
+A target set into a wall's face is still seen: sight stopped by the wall within 0.1 meters of the target's middle has reached it.
+
+<sub>Source: ours (Peragus's containment console sits 2 cm inside its wall). Code: `sim::target::in_sight`.</sub>
 
 <a id="targeting-pick-cone-degrees"></a>**Targeting Assist** = **4°** · `targeting.pick.cone_degrees`
 
