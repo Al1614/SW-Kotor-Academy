@@ -4,7 +4,7 @@
 
 Every number the game's own rules use, and what it does. The game reads these very values: change one in `data/rules/`, build, and the game plays by it. The numbers a game's data holds (a weapon's dice, a power's cost, a feat's row) are the game install's own; `kjk rules` lists them as the game reads them, beside these.
 
-Edition `7aec28f13216d94e`.
+Edition `e665f4bc27b38690`.
 
 ## Contents
 
@@ -6099,7 +6099,7 @@ In a cutscene or a duel, a creature with a melee weapon closes to 1.4 meters fro
 
 In a cutscene or a duel, a creature with a melee weapon swings at a target within 2.4 meters.
 
-Two creatures outside the party begin a duel within this distance. A creature fighting in a cutscene stands its ground within it.
+Two creatures outside the party begin a duel within this distance. A creature fighting in a cutscene stands its ground within it, and so does a beast that attacks with its own body (a wraid, a kath hound, a rancor), facing its target, anywhere.
 
 <sub>Source: ours. Code: `sim::combat::mind::engage, sim::world::minds::engage`.</sub>
 
@@ -6119,7 +6119,7 @@ A creature fighting unarmed closes to 0.75 of its punch's reach before it attack
 
 <a id="ai-hands-scene-reach-m"></a>**Cutscene Fighting Distance** = **1.4 m** · `ai.hands.scene_reach_m`
 
-A creature fighting in a cutscene stops 1.4 meters from its target.
+A creature fighting in a cutscene, or a beast attacking with its own body, stops 1.4 meters from its target.
 
 <sub>Source: K1's appearance.2da prefatckdist. Code: `sim::world::minds::engage`.</sub>
 
@@ -9959,6 +9959,14 @@ first **0.2 meters** · second **0.41 meters** · third **0.61 meters** · fourt
 If the first spot is blocked, a pushed character is placed in the nearest free spot from 0.2 meters to 0.81 meters away, in eight directions.
 
 <sub>Source: ours. Code: `sim::walk::pushed_aside`.</sub>
+
+<a id="walking-walker-slide-turns"></a>**Sliding Along an Edge** = **15° / 30° / 45° / 60° / 75° / 90°** (`15 / 30 / 45 / 60 / 75 / 90°`) · `walking.walker.slide_turns`
+
+first **15°** · second **30°** · third **45°** · fourth **60°** · fifth **75°** · last **90°**
+
+A walker with no floor straight ahead on its path slides along the floor's edge: it steps the nearest way to its path, from 15 to 90 degrees to either side, that has floor.
+
+<sub>Source: ours. Code: `sim::walk::kotor_step`.</sub>
 
 ### <a id="walking-searches"></a>Finding the Floor
 

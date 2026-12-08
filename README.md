@@ -263,6 +263,21 @@ The full explanation, with the numbers, is in [How combat works](docs/COMBAT.md)
 - **Boarding the Ebon Hawk (KOTOR I)**: the ramp could stop asking "Board or Fly" and stay shut until the game was restarted, for example after loading a save while the question was up. Fixed in the 7 December package.
 - **KOTOR II enemies grow with your level**, as in the original game: more health, better defence, attack and saves. Before, they stayed at their starting strength and fell in a hit or two late in the game. Enemies already standing in an area you saved in keep their old strength until you enter a new area.
 - **Shopkeepers behind counters can be talked to.** Greeta Holda in the Czerka office on Tatooine could not be reached, which blocked the peaceful Sand People quest (KOTOR I).
+- **Fixed in the 8 December package**, from your reports:
+  - Places where the story could not go on: boarding the Ebon Hawk when escaping Telos (KOTOR II), the galaxy map not opening after a trip to Yavin Station, the first witness getting stuck on the way to the stand in Sunry's trial on Manaan, Tanis Venn's droids on Tatooine that could not be repaired, and a door on the Endar Spire that could stay shut before the duel.
+  - Raising an attribute past 18 when levelling up.
+  - The load and save lists picking whatever the pointer passes over instead of what you click.
+  - Buying from a store while a companion leads the party.
+  - Several angry Duros appearing near the Anchorhead cantina instead of one.
+  - Your character turning with the mouse while disarming a mine.
+  - Equipping an item you are not able to use now says so on screen.
+  - Droids jump without the Force jump and its sound.
+  - The Twisted Rancor holograms in the Taris apartment showing before they are switched on.
+  - Broken kinrath eggs keeping their interaction marker.
+  - Speech bubbles standing at the top of the screen instead of over the speaker.
+  - The rancor's death blast in the sewers bursting at its feet instead of its mouth.
+  - Wraids and other beasts running past their target while they attack; they now stand and face it.
+  - A light seam at the base of characters' necks in conversations.
 - **A body felled in the air** falls and dies on the ground.
 - **Beasts are hit as wide as they stand.**
 - **Grenades that burst on a body** show their burst on the ground under it.
