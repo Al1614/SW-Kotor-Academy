@@ -278,6 +278,17 @@ The full explanation, with the numbers, is in [How combat works](docs/COMBAT.md)
   - The rancor's death blast in the sewers bursting at its feet instead of its mouth.
   - Wraids and other beasts running past their target while they attack; they now stand and face it.
   - A light seam at the base of characters' necks in conversations.
+- **Fixed in the 12 December package**, from your reports:
+  - **Escaping Telos (KOTOR II)**: after the scene with Atris the game left you standing in the academy hangar. It now goes on to the next scene and the Ebon Hawk. If you are stuck there, load a save from before boarding the ship, or board it again.
+  - Companions who came back to the party without their clothes and weapons, in saves from older versions (Bastila after the Jedi Council on Dantooine). Pick the companion again from a save made before they rejoined.
+  - Companions' small talk starting in the middle of a fight (KOTOR I).
+  - The controller's d-pad picking the wrong reply in conversations.
+  - Speech bubbles covering the target's name at the top of the screen.
+  - The Star Maps opening in a second instead of unfolding.
+  - Calo Nord punching instead of shooting on Taris.
+  - Force powers that the original games forbid in heavy armour (Speed, Valor, Lightning and others) are now forbidden here too. Robes and clothes are not affected.
+  - Juhani attacking your frozen companions during her duel on Dantooine.
+  - Kath hounds and other beasts bite harder, now that their bites can miss.
 - **A body felled in the air** falls and dies on the ground.
 - **Beasts are hit as wide as they stand.**
 - **Grenades that burst on a body** show their burst on the ground under it.

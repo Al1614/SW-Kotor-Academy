@@ -4,7 +4,7 @@
 
 Every number the game's own rules use, and what it does. The game reads these very values: change one in `data/rules/`, build, and the game plays by it. The numbers a game's data holds (a weapon's dice, a power's cost, a feat's row) are the game install's own; `kjk rules` lists them as the game reads them, beside these.
 
-Edition `e665f4bc27b38690`.
+Edition `2831ef1d90cef900`.
 
 ## Contents
 
@@ -8329,11 +8329,11 @@ humanoid does. A beast whose blows reach less far than a weapon swing closes
 to three quarters of its reach before it attacks, as an unarmed humanoid
 does.
 
-<a id="creatures-beasts-campaign-natural-share"></a>**Campaign Natural Attack Damage** = **300** · `creatures.beasts.campaign_natural_share`
+<a id="creatures-beasts-campaign-natural-share"></a>**Campaign Natural Attack Damage** = **900** · `creatures.beasts.campaign_natural_share`
 
-A beast's natural attack in the campaign deals 300 thousandths of its normal damage. Armed creatures and other combatants keep their normal damage.
+A beast's natural attack in the campaign deals 900 thousandths of its normal damage. Armed creatures and other combatants keep their normal damage.
 
-<sub>Source: Owner playtests of Korriban (2026-11-10 and 11): a pack of tuk'ata nearly killed a level-17 party at 1000 and still at 650. A beast's bite cannot be parried or stepped out of as a blade can, so it lands every round at the Combat Pace; 300 is a little over the original game's own rate. Code: `sim::world::strikes::strikes`.</sub>
+<sub>Source: Owner playtests of Korriban (2026-11-10 and 11): a pack of tuk'ata nearly killed a level-17 party at 1000 and still at 650, when every bite landed; 300 was set then. Since every attack makes KOTOR's attack roll (2026-11-17) a bite can miss, and at 300 Dantooine's kath hounds hardly hurt the party (owner, 2026-12-08: 10% weaker than full). Code: `sim::world::strikes::strikes`.</sub>
 
 <a id="creatures-beasts-practice-natural-share"></a>**Practice Natural Attack Damage** = **850** · `creatures.beasts.practice_natural_share`
 
@@ -10781,7 +10781,8 @@ A gunner's line of sight runs 0.1 meters above the floor.
 
 A scripted animation holds its character for one play of the animation, or
 for a looping animation's duration. A looping animation with a negative
-duration plays until another replaces it.
+duration plays until another replaces it. A placeable switched on, off,
+open or shut holds for its own model's way there (a Star Map's opening).
 
 <a id="scripts-animations-unknown-ms"></a>**Unknown Animation** = **1 second** (`1000 ms`) · `scripts.animations.unknown_ms`
 
