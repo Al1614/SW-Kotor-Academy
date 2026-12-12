@@ -289,6 +289,14 @@ The full explanation, with the numbers, is in [How combat works](docs/COMBAT.md)
   - Force powers that the original games forbid in heavy armour (Speed, Valor, Lightning and others) are now forbidden here too. Robes and clothes are not affected.
   - Juhani attacking your frozen companions during her duel on Dantooine.
   - Kath hounds and other beasts bite harder, now that their bites can miss.
+- **Fixed in the second 12 December package**, from your reports:
+  - **T3-M4 not joining on Peragus (KOTOR II)**: if you reached him in the fuel pipe while the mining droids were still shooting, his scene never played. It now plays once the fight ends.
+  - **The Peragus hangar turret (KOTOR II)**: its shots stopped a step from the gun. They now reach the troopers.
+  - **Bao-Dur's remote (KOTOR II)** took a party portrait and pushed a companion off the screen. It still follows and fights, but no longer counts as a party member.
+  - **Set Mine on doors (KOTOR II)** was offered to characters with no Demolitions skill, where it did nothing. It now shows only for a character who has the skill, as the original game requires.
+  - **Your class after becoming a Jedi (KOTOR I)**: the level-up screen kept naming your first class. It now names your Jedi class.
+  - A save made by a different, newer program now says so when it cannot be loaded. Such saves cannot be repaired here.
+  - Saves made with this package do not load in older packages.
 - **A body felled in the air** falls and dies on the ground.
 - **Beasts are hit as wide as they stand.**
 - **Grenades that burst on a body** show their burst on the ground under it.
