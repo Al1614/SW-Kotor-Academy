@@ -4,7 +4,7 @@
 
 Every number the game's own rules use, and what it does. The game reads these very values: change one in `data/rules/`, build, and the game plays by it. The numbers a game's data holds (a weapon's dice, a power's cost, a feat's row) are the game install's own; `kjk rules` lists them as the game reads them, beside these.
 
-Edition `2831ef1d90cef900`.
+Edition `a6b89d13d0e7388b`.
 
 ## Contents
 
@@ -102,6 +102,7 @@ Edition `2831ef1d90cef900`.
   - [Special Attacks](#saber-moves-specials)
   - [Creature Attacks](#saber-moves-creatures)
   - [Kicks](#saber-moves-kicks)
+  - [Grabs](#saber-moves-grabs)
 - [Saber Locks](#saber-locks)
   - [Starting a Lock](#saber-locks-start)
   - [Pushing](#saber-locks-contest)
@@ -225,6 +226,7 @@ Edition `2831ef1d90cef900`.
   - [Fists](#creatures-fists)
   - [Darth Sion (Undying)](#creatures-sion)
   - [Darth Nihilus (Ravager)](#creatures-nihilus)
+  - [The Sith Emperor](#creatures-emperor)
 - [Falling and Reviving](#downed)
   - [Getting Up](#downed-rising)
   - [Reviving](#downed-revive)
@@ -465,8 +467,12 @@ needed. [Stim] uses the first stim, [Energy shield] the first shield.
 
 ### <a id="controls-unarmed"></a>Fists
 
-With no weapon in hand, hold [Attack] to punch, left then right, one punch
-a round. Fists have no swing directions and no specials.
+With no weapon in hand, hold [Attack] to punch, left then right, as fast
+as the punches play (your companions and enemies punch once a round). [Alt attack] kicks: with a movement key, in that direction; with
+none, at whoever stands nearest, a spin, split or back-and-front kick when
+enemies stand on several sides. In the air it is an air kick. [Attack] and
+[Alt attack] together grab the enemy in front: with no movement key, three
+blows and a knockdown; with forward, a longer beating; with back, a throw.
 
 ### <a id="controls-moving"></a>Rolls, Getting Up and Stealth
 
@@ -1128,11 +1134,11 @@ A disruptor's shot starts from the eye: 0 meters forward, 0 meters to the right 
 
 <sub>Source: JA: the disruptor's shot. Code: `sim::combat::weapons::primary`.</sub>
 
-<a id="weapons-disruptor-blockable"></a>**Deflectable** = **false** · `weapons.disruptor.blockable`
+<a id="weapons-disruptor-blockable"></a>**Stopped by a Guard** = **true** · `weapons.disruptor.blockable`
 
-A disruptor's shot cannot be deflected by a lightsaber.
+A disruptor's shot can be stopped by a lightsaber held in guard, on the roll a bolt is turned by; it has no bolt to send back.
 
-<sub>Source: JA. Code: `sim::combat::weapons::primary`.</sub>
+<sub>Source: the owner, 2026-12-27: ion and disruptor shots use the block dice as any blaster's (JA's could not be blocked). Code: `sim::combat::weapons::primary`.</sub>
 
 <a id="weapons-disruptor-range"></a>**Range** = **208.1 meters** (`8192 units`) · `weapons.disruptor.range`
 
@@ -1162,11 +1168,11 @@ An ion bolt strikes anything within 0.051 meters of its path.
 
 <sub>Source: JA: projectile size. Code: `sim::combat::weapons::primary`.</sub>
 
-<a id="weapons-ion-blockable"></a>**Deflectable** = **false** · `weapons.ion.blockable`
+<a id="weapons-ion-blockable"></a>**Deflectable** = **true** · `weapons.ion.blockable`
 
-An ion bolt cannot be deflected by a lightsaber.
+An ion bolt can be deflected by a lightsaber.
 
-<sub>Source: JA. Code: `sim::combat::weapons::primary`.</sub>
+<sub>Source: the owner, 2026-12-27: ion and disruptor shots use the block dice as any blaster's (JA's could not be blocked). Code: `sim::combat::weapons::primary`.</sub>
 
 ### <a id="weapons-sonic"></a>Sonic Weapons
 
@@ -2280,9 +2286,9 @@ A fresh attack press during guard opens a perfect-parry opportunity for 0.2 seco
 
 <a id="sabers-manual-guard-deflect-per-feat"></a>**Deflection Roll per Jedi Defense Feat** = **3 points** · `sabers.manual_guard.deflect_per_feat`
 
-A held guard turns a bolt on KOTOR's deflection roll: the holder's d20, base attack bonus and lightsaber deflection bonus, plus 3 points for each Jedi Defense feat past the first, against the shooter's attack roll. A tie deflects; a bolt that wins lands. A player turns no bolt with the guard down.
+A held guard turns a bolt on KOTOR's deflection roll: the holder's d20, base attack bonus and lightsaber deflection bonus, plus 3 points for each Jedi Defense feat past the first, against the shooter's attack roll. A tie deflects; a bolt that wins lands. A player turns no bolt with the guard down. A disruptor's shot, which has no bolt, is stopped on the same roll. Fast Combat makes no roll: a held guard turns every bolt and stops every such shot that comes at its front.
 
-<sub>Source: KOTOR's blaster bolt deflection (Advanced +3, Master +6, from memory of its feat text); owner request 2026-11-11: manual block, KOTOR's chance. Code: `sim::combat::saber::defence::deflects`.</sub>
+<sub>Source: KOTOR's blaster bolt deflection (Advanced +3, Master +6, from memory of its feat text); owner request 2026-11-11: manual block, KOTOR's chance; owner request 2026-12-27: Fast Combat always blocks and deflects. Code: `sim::combat::saber::defence::deflects`.</sub>
 
 <a id="sabers-manual-guard-lookahead-ms"></a>**Guard Interception Lookahead** = **0.35 seconds** (`350 ms`) · `sabers.manual_guard.lookahead_ms`
 
@@ -3713,6 +3719,127 @@ A kick knocks a target down for 0.7 seconds.
 
 <sub>Source: JA: knockdown. Code: `sim::combat::saber::kick::DOWN_MS`.</sub>
 
+<a id="saber-moves-kicks-auto-reach"></a>**Aimed Kick Range Bonus** = **0.61 meters** (`24 units`) · `saber_moves.kicks.auto_reach`
+
+A kick with no movement key held looks for someone within its reach and 0.61 meters.
+
+<sub>Source: JA: kick. Code: `sim::motion::saber`.</sub>
+
+<a id="saber-moves-kicks-strength-per-point"></a>**Kick and Grab Strength** = **2 points** · `saber_moves.kicks.strength_per_point`
+
+Every 2 points of the attacker's Strength modifier add 1% to a kick and to each blow of a grab (a negative modifier takes it off), never to less than 1%.
+
+<sub>Source: KOTOR: Strength in melee damage. Code: `sim::world::sabers`.</sub>
+
+### <a id="saber-moves-grabs"></a>Grabs
+
+With no weapon in hand, [Attack] and [Alt attack] together reach out to
+grab the nearest enemy standing within 2.5 meters in
+front. A catch holds both in place for what follows: three blows and a
+knockdown with no movement key held, a longer beating with forward held,
+or a throw to the ground with back held. A miss leaves the grabber
+stumbling.
+
+Only a humanoid on its feet, on the ground and at the same height can be
+caught. Neither can move, turn or attack until it is over, and neither
+flinches.
+
+<a id="saber-moves-grabs-chord-ms"></a>**Grab Press Window** = **0.15 seconds** (`150 ms`) · `saber_moves.grabs.chord_ms`
+
+A punch or kick begun less than 0.15 seconds ago becomes a grab when both attacks are held.
+
+<sub>Source: owner: both buttons seldom land in the same step. Code: `sim::motion::saber`.</sub>
+
+<a id="saber-moves-grabs-extra-ms"></a>**Grab Hold Time** = **0.2 seconds** (`200 ms`) · `saber_moves.grabs.extra_ms`
+
+The reach of a grab, and the caught one's part of what follows, last 0.2 seconds longer than their animations.
+
+<sub>Source: JA: grab. Code: `sim::motion::saber`.</sub>
+
+<a id="saber-moves-grabs-catch-ms"></a>**Grab Catch Moment** = **0.2 seconds** (`200 ms`) · `saber_moves.grabs.catch_ms`
+
+A grab catches or misses 0.2 seconds before its reach ends.
+
+<sub>Source: JA: grab. Code: `sim::world::sabers`.</sub>
+
+<a id="saber-moves-grabs-reach"></a>**Grab Range** = **2.5 meters** (`100 units`) · `saber_moves.grabs.reach`
+
+A grab catches the nearest enemy within 2.5 meters of the grabber's hand.
+
+<sub>Source: JA: grab. Code: `sim::world::sabers`.</sub>
+
+<a id="saber-moves-grabs-level"></a>**Grab Height Difference** = **0.2 meters** (`8 units`) · `saber_moves.grabs.level`
+
+A grab catches no one standing more than 0.2 meters higher or lower.
+
+<sub>Source: JA: grab. Code: `sim::world::sabers`.</sub>
+
+<a id="saber-moves-grabs-apart"></a>**Grab Distance** = **1.5 meters** (`60 units`) · `saber_moves.grabs.apart`
+
+The grabber and the one caught are set 1.5 meters apart, facing each other.
+
+<sub>Source: JA: grab. Code: `sim::world::sabers`.</sub>
+
+<a id="saber-moves-grabs-combo-ms"></a>**Grab Blows Timing** = **3.2 seconds / 1.2 seconds / 0.1 seconds** (`3150 / 1150 / 100 ms`) · `saber_moves.grabs.combo_ms`
+
+With no movement key held, the caught one is struck with 3.2 seconds, 1.2 seconds and 0.1 seconds left, the last blow knocking it down.
+
+<sub>Source: JA: grab. Code: `sim::world::sabers`.</sub>
+
+<a id="saber-moves-grabs-combo-points"></a>**Grab Blows Damage** = **5 points / 5 points / 10 points** (`5 / 5 / 10 points`) · `saber_moves.grabs.combo_points`
+
+Those blows deal 5%, 5% and 10% of the target's maximum vitality points.
+
+<sub>Source: JA (3 to 5, 5 to 8, 10 to 20, × 0.2). Code: `sim::world::sabers`.</sub>
+
+<a id="saber-moves-grabs-combo-extra"></a>**Grab Blows Extra Damage** = **0 points / 1 points / 2 points** (`0 / 1 / 2 points`) · `saber_moves.grabs.combo_extra`
+
+Each of those blows may deal up to 0, 1 and 2 points more.
+
+<sub>Source: JA (3 to 5, 5 to 8, 10 to 20, × 0.2). Code: `sim::world::sabers`.</sub>
+
+<a id="saber-moves-grabs-beating-ms"></a>**Grab Beating Timing** = **5.7 seconds / 5.2 seconds / 4.6 seconds / 3.6 seconds** (`5700 / 5200 / 4550 / 3550 ms`) · `saber_moves.grabs.beating_ms`
+
+With forward held, the caught one is struck with 5.7 seconds, 5.2 seconds, 4.6 seconds and 3.6 seconds left.
+
+<sub>Source: JA: grab. Code: `sim::world::sabers`.</sub>
+
+<a id="saber-moves-grabs-beating-points"></a>**Grab Beating Damage** = **6 points / 6 points / 8 points / 12 points** (`6 / 6 / 8 / 12 points`) · `saber_moves.grabs.beating_points`
+
+Those blows deal 6%, 6%, 8% and 12% of the target's maximum vitality points.
+
+<sub>Source: JA (7 to 10, 3 to 5, 10 to 15, 10 to 20, × 0.2). Code: `sim::world::sabers`.</sub>
+
+<a id="saber-moves-grabs-beating-extra"></a>**Grab Beating Extra Damage** = **0 points / 0 points / 1 points / 2 points** (`0 / 0 / 1 / 2 points`) · `saber_moves.grabs.beating_extra`
+
+Each of those blows may deal up to 0, 0, 1 and 2 points more.
+
+<sub>Source: JA (7 to 10, 3 to 5, 10 to 15, 10 to 20, × 0.2). Code: `sim::world::sabers`.</sub>
+
+<a id="saber-moves-grabs-throw-ms"></a>**Grab Throw Timing** = **3.8 seconds / 3.1 seconds / 1.7 seconds / 0.1 seconds** (`3800 / 3100 / 1650 / 100 ms`) · `saber_moves.grabs.throw_ms`
+
+With back held, the caught one is struck with 3.8 seconds, 3.1 seconds and 1.7 seconds left, and thrown to the ground with 0.1 seconds left.
+
+<sub>Source: JA: grab. Code: `sim::world::sabers`.</sub>
+
+<a id="saber-moves-grabs-throw-points"></a>**Grab Throw Damage** = **5 points / 5 points / 5 points / 15 points** (`5 / 5 / 5 / 15 points`) · `saber_moves.grabs.throw_points`
+
+Those blows and the fall deal 5%, 5%, 5% and 15% of the target's maximum vitality points.
+
+<sub>Source: JA (5 to 8, 5 to 8, 7 to 12, 10 to 20, × 0.2). Code: `sim::world::sabers`.</sub>
+
+<a id="saber-moves-grabs-throw-extra"></a>**Grab Throw Extra Damage** = **1 points / 1 points / 1 points / 2 points** (`1 / 1 / 1 / 2 points`) · `saber_moves.grabs.throw_extra`
+
+Each of those may deal up to 1, 1, 1 and 2 points more.
+
+<sub>Source: JA (5 to 8, 5 to 8, 7 to 12, 10 to 20, × 0.2). Code: `sim::world::sabers`.</sub>
+
+<a id="saber-moves-grabs-toss"></a>**Grab Knockback** = **2.5 meters per second** (`100 units/s`) · `saber_moves.grabs.toss`
+
+The last blow of a grab, or its throw, sends the caught one back at 2.5 meters per second.
+
+<sub>Source: JA: grab. Code: `sim::world::sabers`.</sub>
+
 ## <a id="saber-locks"></a>Saber Locks
 
 When two blades catch, the fighters are locked together and press [Attack]
@@ -4319,9 +4446,10 @@ vitality points or Force points, as given below.
 
 ### <a id="force-pool"></a>Force Points
 
-In K1 an empty pool of Force points refills in 20 seconds,
-whatever its size, 1 point at a time. Force points do not regenerate while
-a power is active. The party in TSL regenerates by TSL's own rule.
+An empty pool of Force points refills in 20 seconds,
+whatever its size, in combat or out of it, in both games and for friend and
+enemy alike. Force points do not regenerate while a power is active. TSL's
+Forms, feats and areas change the rate.
 
 Regeneration also stops during a Force jump, a lightsaber special attack
 or a thrown lightsaber, but not during Drain, and resumes a full period
@@ -4330,9 +4458,9 @@ later. A held power pays its cost again every second after the first
 
 <a id="force-pool-refill-ms"></a>**Force Point Regeneration** = **20 seconds** (`20000 ms`) · `force.pool.refill_ms`
 
-An empty pool of Force points refills in 20 seconds, whatever its size, 1 point at a time.
+An empty pool of Force points refills in 20 seconds, whatever its size.
 
-<sub>Source: I22 C13 (JA's 20 s for a full pool). Code: `sim::combat::force::regen_every`.</sub>
+<sub>Source: I22 C13 (JA's 20 s for a full pool); TSL too by the owner's call, 2026-12-16. Code: `sim::combat::force::regen_every`.</sub>
 
 ### <a id="force-casting"></a>Using Force Powers
 
@@ -5216,14 +5344,14 @@ from the fastest rise to the slowest, divided by the rank.
 
 ### <a id="force-tsl-regeneration"></a>Regeneration in TSL
 
-In TSL only the Force users of the party regenerate Force points. The
-rate is the base rate in or out of combat, + the Wisdom modifier's bonus,
-+ 0.25 with Regenerate Force
-Points, + the bonuses of items and effects, +
-0.5 under Force Focus. Niman and Force Affinity
-raise the base rate in combat. The Force rating of an area lowers the
-rate for a dark side character (alignment below
-41) and raises it for a light side
+In TSL Force points regenerate as in K1. The rate is 1, + the Wisdom
+modifier's bonus, + 0.25 with
+Regenerate Force Points, + the bonuses of items and effects, +
+0.5 under Force Focus. In combat Niman adds
+0.3 and Force Affinity
+0.6. On Korriban the dark side raises the rate
+for a dark side character (alignment below
+41) and lowers it for a light side
 character (60 or more).
 
 Wounded party members also regain vitality points over time, faster with
@@ -5240,16 +5368,15 @@ Regenerate Force Points adds 0.25 to the rate at which Force points regenerate.
 <a id="force-tsl-regeneration-dark-below"></a>**Dark Side Alignment** = **41** · `force.tsl_regeneration.dark_below`
 
 A character with an alignment below 41
-is of the dark side: the Force rating of an area slows his or her Force
-point regeneration.
+is of the dark side: Korriban speeds his or her Force point regeneration.
 
 <sub>Source: TSL's executable (`HandleFPRegeneration`). Code: `sim::combat::force::regenerate_tsl`.</sub>
 
 <a id="force-tsl-regeneration-light-from"></a>**Light Side Alignment** = **60** · `force.tsl_regeneration.light_from`
 
 A character with an alignment of 60
-or more is of the light side: the Force rating of an area speeds his or
-her Force point regeneration.
+or more is of the light side: Korriban slows his or her Force point
+regeneration.
 
 <sub>Source: TSL's executable (`HandleFPRegeneration`). Code: `sim::combat::force::regenerate_tsl`.</sub>
 
@@ -5878,8 +6005,8 @@ Shien Blaster Bolt Deflection: +2
 
 The Moderation Form. Attack Modifier: +1 Defense:
 +1 Blaster Bolt Deflection:
-+1. In combat, Force points regenerate at
-0.3 times the rate out of combat.
++1. Force point regeneration in
+combat: +0.3.
 
 <a id="forms-niman-to-hit"></a>**Niman Attack Modifier** = **1** · `forms.niman.to_hit`
 
@@ -5901,9 +6028,9 @@ Niman Blaster Bolt Deflection: +1
 
 <a id="forms-niman-fp-base"></a>**Niman Force Regeneration** = **×0.3** · `forms.niman.fp_base`
 
-Under Niman, Force points regenerate in combat at 0.3 times the rate out of combat.
+Niman adds 0.3 to the rate at which Force points regenerate in combat.
 
-<sub>Source: TSL's executable (`HandleFPRegeneration`). Code: `sim::combat::forms::fp_base`.</sub>
+<sub>Source: TSL's executable (`HandleFPRegeneration`). Code: `sim::combat::forms::fp_fighting`.</sub>
 
 ### <a id="forms-juyo"></a>Form VII: Juyo
 
@@ -5950,13 +6077,13 @@ Force Focus adds 0.5 to the rate at which Force points regenerate.
 
 ### <a id="forms-affinity"></a>Force Form III: Force Affinity
 
-In combat, Force points regenerate at 0.6 times the rate out of combat.
+Force point regeneration in combat: +0.6.
 
 <a id="forms-affinity-fp-base"></a>**Force Affinity Regeneration** = **×0.6** · `forms.affinity.fp_base`
 
-Under Force Affinity, Force points regenerate in combat at 0.6 times the rate out of combat.
+Force Affinity adds 0.6 to the rate at which Force points regenerate in combat.
 
-<sub>Source: TSL's executable (`HandleFPRegeneration`). Code: `sim::combat::forms::fp_base`.</sub>
+<sub>Source: TSL's executable (`HandleFPRegeneration`). Code: `sim::combat::forms::fp_fighting`.</sub>
 
 ### <a id="forms-costs"></a>Force Forms II and IV: Force Potency and Force Mastery
 
@@ -7131,6 +7258,12 @@ A party member more than 26 meters from its leader breaks off combat and returns
 
 <sub>Source: ours. Code: `sim::world::minds::think`.</sub>
 
+<a id="minds-tasks-escort"></a>**Escort** = **10.2 meters** (`400 units`) · `minds.tasks.escort`
+
+In a mission fought through many rooms, those escorting the player fight only enemies within 10.2 meters of the player, and return when they are farther away themselves.
+
+<sub>Source: ours. Code: `sim::world::minds::think`.</sub>
+
 <a id="minds-tasks-follow-near"></a>**Following Distance** = **4.9 meters** (`192 units`) · `minds.tasks.follow_near`
 
 A party member follows its leader once it is more than 4.9 meters away.
@@ -7455,6 +7588,22 @@ Where no scripts run, a creature with Choke ready uses it on an enemy within rea
 Where no scripts run, a creature hurt within the last 1.5 seconds that knows Force Push uses it first on an enemy within 4.9 meters, to make room.
 
 <sub>Source: the owner's call, 2026-11-29. Code: `sim::combat::ai::choose_power`.</sub>
+
+<a id="minds-powers-respite-ms"></a>**Respite** = **8 seconds** (`8000 ms`) · `minds.powers.respite_ms`
+
+Where no scripts run, once an enemy has been thrown or held, no creature pushes, stuns or begins to choke it until 8 seconds after the throw or the end of the hold, however many fight it.
+
+One already held may still be choked. Lightning, drain and the rest go on. A player's own powers are not held back.
+
+<sub>Source: the owner's playtest, 2026-12-17: three Jedi took turns with Force Whirlwind and he could neither move nor attack. Code: `sim::combat::ai::handled`.</sub>
+
+<a id="minds-powers-again-ms"></a>**Same Power Again** = **15 seconds** (`15000 ms`) · `minds.powers.again_ms`
+
+Where no scripts run, once a push, choke, lightning, drain or stun has been used on an enemy, no creature fighting it uses the same on it again until 15 seconds after it could have.
+
+Each uses another power it knows, or its weapon, meanwhile. A player's own powers are not held back.
+
+<sub>Source: the owner's playtest, 2026-12-17: his enemies kept using the same power over and over. Code: `sim::combat::ai::Spent`.</sub>
 
 <a id="minds-powers-push-within"></a>**Force Push Range** = **4.9 meters** (`192 units`) · `minds.powers.push_within`
 
@@ -8466,6 +8615,16 @@ Void Drain reaches every enemy within 7 m of its caster.
 
 <sub>Source: Academy encounter tuning (provisional). Code: `sim::practice::bosses`.</sub>
 
+### <a id="creatures-emperor"></a>The Sith Emperor
+
+At his full strength, each Force power he casts deals 200% of its damage: his lightning and his Death Field above all. His blade strikes as any other.
+
+<a id="creatures-emperor-power-share"></a>**The Emperor's Force power damage** = **200%** (`2000 ‰`) · `creatures.emperor.power_share`
+
+A Force power the Sith Emperor casts at his full strength deals 200% of its damage.
+
+<sub>Source: the owner, 2026-12-27: very strong Force lightning and Death Field. Code: `sim::practice::bosses`.</sub>
+
 ## <a id="downed"></a>Falling and Reviving
 
 A party member reduced to 0 vitality points falls unconscious instead of
@@ -8894,14 +9053,21 @@ A creature called into the arena appears 5 meters ahead of the player.
 
 ### <a id="world-force-costs"></a>Force Point Cost
 
-In TSL, a party member's Force power cost is multiplied by a value set by
+A Force power of both games costs no more in TSL than in K1. In TSL, a
+party member's Force power cost is multiplied by a value set by
 the power's side and the caster's alignment. A multiplier above 1 drops by
 0.05 for each point of Charisma modifier,
-to no less than 1. Then, for any caster, the area's Force rating ÷
-20 is taken off the cost at alignment
-60 or more, or added to it under
-50. A power costs at least 1 Force point
+to no less than 1. Then, on Korriban, the strength of the dark
+side there ÷ 20 is added to the cost for
+any caster of alignment 60 or more, or
+taken off it under 50. A power costs at least 1 Force point
 before Force Forms apply.
+
+<a id="world-force-costs-shared"></a>**Costs Shared by Both Games** = **0 / 0 / 0 / 0 / 20 / 0 / 0 / 15 / 20 / 15 / 25 / 20 / 10 / 10 / 0 / 20 / 10 / 15 / 15 / 25 / 20 / 0 / 20 / 10 / 15 / 20 / 10 / 10 / 25 / 20 / 10 / 10 / 15 / 20 / 20 / 20 / 20 / 20 / 15 / 0 / 10 / 20 / 10 / 20 / 20 / 15 / 20 / 10 / 25 / 20 / 15** · `world.force_costs.shared`
+
+A Force power of both games costs in TSL what it costs in K1: Force Push 10, Force Wave 10, Burst of Speed 20, Heal 25, Shock 20, and so each of the others.
+
+<sub>Source: K1's `spells.2da` `forcepoints` by row, 0 for a row with none; the owner's call, 2026-12-16. Code: `sim::module::tsl_cost`.</sub>
 
 <a id="world-force-costs-charisma-ease"></a>**Charisma Discount** = **×0.05** · `world.force_costs.charisma_ease`
 
@@ -8911,19 +9077,19 @@ Each point of the caster's Charisma modifier lowers a Force cost multiplier abov
 
 <a id="world-force-costs-rating-divisor"></a>**Area Force Rating** = **20** · `world.force_costs.rating_divisor`
 
-An area's Force rating ÷ 20 is taken off or added to a power's Force point cost.
+The strength of the dark side on Korriban ÷ 20 is added to or taken off a power's Force point cost.
 
 <sub>Source: TSL's executable. Code: `sim::module::ForceRules::cost`.</sub>
 
-<a id="world-force-costs-light-at-least"></a>**Light Side Discount** = **60** · `world.force_costs.light_at_least`
+<a id="world-force-costs-light-at-least"></a>**Light Side Penalty on Korriban** = **60** · `world.force_costs.light_at_least`
 
-A caster of alignment 60 or more pays fewer Force points in an area with a Force rating.
+A caster of alignment 60 or more pays more Force points on Korriban.
 
 <sub>Source: TSL's executable. Code: `sim::module::ForceRules::cost`.</sub>
 
-<a id="world-force-costs-dark-under"></a>**Dark Side Penalty** = **50** · `world.force_costs.dark_under`
+<a id="world-force-costs-dark-under"></a>**Dark Side Discount on Korriban** = **50** · `world.force_costs.dark_under`
 
-A caster of alignment under 50 pays more Force points in an area with a Force rating.
+A caster of alignment under 50 pays fewer Force points on Korriban.
 
 <sub>Source: TSL's executable. Code: `sim::module::ForceRules::cost`.</sub>
 
@@ -9035,7 +9201,7 @@ A called swoop is put on ground up to 1.5 m over or under its caller's feet, and
 
 <a id="movement-exploration-swoop-lost-below"></a>**Fall out of the level** = **15 m** · `movement.exploration_swoop.lost_below`
 
-A player's own character walks out of bounds too: only what the level draws stops it. Falling there with nothing of the level under it, it is set back on the nearest walking floor once it is 15 m below that floor.
+A player's own character walks out of bounds too: only what the level draws stops it. Falling there with nothing of the level under it, it is set back on the nearest walking floor once it is 15 m below that floor. In a practice battle it keeps to the walking floor, as the fighters do.
 
 <sub>Source: the owner's playtest, 2026-12-04: the player is to travel out of bounds as the swoop does. Code: `sim::world::movement`.</sub>
 

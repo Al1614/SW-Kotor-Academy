@@ -197,6 +197,66 @@ The short version:
 
 The full explanation, with the numbers, is in [How combat works](docs/COMBAT.md). Every rule the game plays by is in the [rulebook](docs/RULEBOOK.md). Console cheats for single-player are in the [cheat sheet](docs/CHEATS.md).
 
+## What is new in version 4
+
+### KOTOR Prologue: four story missions
+
+Open the combat arena and choose **Missions**. The page is now **KOTOR Prologue**, chapters that tell what happened before KOTOR I. Play them in order or pick any one. They work from either game.
+
+- **Chapter I: The Mandalorian Wars.** As Revan, with Malak and the Republic's soldiers and Jedi beside you, fight the Mandalorian clans across an open battlefield, then board Mandalore's flagship above Malachor V and duel Mandalore the Ultimate.
+- **Chapter II: Duel with the Emperor.** Revan and Malak walk into the Sith Emperor's throne room on Dromund Kaas. He fights in two stages, and the second is meant to be nearly unbeatable. This chapter needs a separate add-on model for the Emperor that is not part of this download; without it the chapter is left off the list.
+- **Chapter III: The Betrayal.** As Darth Revan on the bridge of your flagship, hold off the Jedi strike team wave by wave until Bastila arrives.
+- **Chapter IV: The Fall of Dantooine.** As Master Vandar, with Vrook, Zhar and Dorak at your side, fight out of the burning Enclave under fire from orbit, rescue two groups of padawans and hold the landing pad until the last ship is away.
+- **Missions have talks with replies, their own music and an ending card.** When a mission is won you can stay and look around, or return to your game.
+
+### Combat arena
+
+- **New menu** with three pages: Missions, Custom battle and Places.
+- **Up to 40 fighters** in one battle (a small place says how many it holds).
+- **More places**, 17 in all, on a page that scrolls.
+- **Mandalore the Ultimate** joins the fighters you can face or play as.
+- **Enemy Force users no longer repeat the same power** over and over on one target.
+
+### Lightsabers
+
+- **Double-bladed sabers**: each of the seven Forms now has its own stance, swings, special move and block.
+- **Two sabers**: Makashi, Soresu, Ataru, Shien and Juyo each have their own two-saber stance.
+- **Put the second saber away in a fight**: switch your off-hand saber off and you fight in the single-saber Forms, with their stances, blocks and specials, the spare hilt on your belt.
+- **Fast Combat always blocks and deflects** with a blade held ready. KOTOR Academy Combat keeps its dice.
+
+### Unarmed combat
+
+- **Kicks, grabs and throws.** With no weapon in hand, the second attack button kicks (the direction you hold picks the kick), and both attack buttons together grab. What you hold as you catch them decides the rest: nothing for three blows and a knockdown, forward for a longer beating, back for a throw.
+- **Punches are faster and use the whole body**, and Strength adds to kicks and grab blows.
+
+### Fly your ship in KOTOR II
+
+- **Ground to space, as in KOTOR I.** At the Ebon Hawk's ramp choose Board or Fly. Fly lifts you off the pad into space; point at a planet, confirm, and the ship's own scenes play before you arrive over the new world and fly down.
+- **Flown landings**: Dantooine, Dxun, Korriban and Nar Shaddaa. You pick your party on the pad after landing.
+- **Indoor docks** (Citadel Station, Atris's academy, Peragus) play their arrival scene and put you in the hangar as the original game does.
+- Boarding on foot and using the ship's galaxy map still works as before.
+
+### KOTOR II plays more like KOTOR I
+
+- **The Force refills at KOTOR I's rate** (a full bar in 20 seconds, in or out of a fight, for enemies too), and powers both games share cost what they do in KOTOR I. Korriban still slows it.
+- **Battle Meditation, Flurry and Dark Regenerate** can be learned in KOTOR II from level 15.
+- **Force Forms use the KOTOR stance.**
+- **Leaving the Ebon Hawk with a controller**: the party screen that opens at the ramp can now be confirmed with a controller or the arrow keys. Before, controller players could be stuck on it.
+
+### Performance
+
+- **The game uses about half the memory** it did (measured on one PC: KOTOR I from 5.5 GB to 2.9 GB, KOTOR II from 4.3 GB to 2.2 GB).
+
+### Fixes
+
+- **Running over bumps**: your character no longer dips into a crouch for a moment when running over a bump or the top of a slope.
+- **Rifles** are carried in one hand when lowered on the move and in both hands when aiming or fighting, in both games.
+- **Vibroblades and swords** are put away calmly instead of with a lightsaber's flourish, and a single saber no longer gets stuck in a wide one-handed stance.
+- **Darth Revan's and Revan Redeemed's robes** no longer stand hunched, and the Sith Governor's collar sits right.
+- **A repaired save could leave a fight that never ends** (Ice in the Taris duel ring, KOTOR I): characters in an area rebuilt by a repair now run their start-up scripts.
+- **Headgear showed the dark-side face** on a character far to the dark side. Fixed in both games.
+- **The secret tomb's first vision on Korriban (KOTOR II)** could fail to start, and **Darth Sion's fight on Korriban (KOTOR II)** could fail to end.
+
 ## What is new in version 3
 
 ### Fly your ship (KOTOR I)
@@ -342,7 +402,7 @@ The full explanation, with the numbers, is in [How combat works](docs/COMBAT.md)
 
 ## Known issues
 
-- Ship flight is in KOTOR I only for now. KOTOR II uses its normal galaxy map.
+- KOTOR II flight is new in this version. Its trips can take a few minutes when the ship has scenes waiting to play; answer them and the trip goes on.
 - Not every side quest and planet order has been played through by hand.
 - Movie Duels Update 7 and 8 are untested.
 - Only the Steam versions of the games have been tested. Other copies should work; tell us if one does not.
