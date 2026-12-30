@@ -82,6 +82,16 @@ Type `help` in the console for the full list. Nothing changes until you enter a 
 |---|---|
 | `dancedancemalak` | Switches on the original game's final-battle Easter egg. |
 
+## Jedi Armor
+
+Every save is given all three once, in both games, so look in your inventory first. If you sold or lost one, this brings it back.
+
+| Armor | Command |
+|---|---|
+| Jedi Armor, hood down | `giveitem ka_jedi_armor` |
+| Jedi Armor, hood raised | `giveitem ka_jedi_armor_h` |
+| Jedi Armor, hood raised and Revan's mask | `giveitem ka_jedi_armor_m` |
+
 ## Robes and outfits
 
 These need extra mod files that are **not** in the download. Without them the game answers that the item is unknown.
