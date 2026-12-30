@@ -197,17 +197,25 @@ The short version:
 
 The full explanation, with the numbers, is in [How combat works](docs/COMBAT.md). Every rule the game plays by is in the [rulebook](docs/RULEBOOK.md). Console cheats for single-player are in the [cheat sheet](docs/CHEATS.md).
 
-## What is new in version 4.1
+## What is new in version 4
 
 ### Jedi Armor
 
 - **A new set of armor**, made for KOTOR Academy: worn metal plates under a long brown coat that flows as you move.
 - **Three versions**, each an item of its own: hood down, hood raised, and hood raised with Revan's mask.
-- **You already have it.** All three appear in your inventory in both games the first time you load a save or start a new game. The [cheat sheet](docs/CHEATS.md) has the commands to get them again.
+- **You already have it.** All three appear in your inventory in both games the first time you load a save or start a new game.
 - **Revan wears it** in the prologue missions The Mandalorian Wars and Duel with the Emperor.
 - Nothing extra to install. The plates, coat, hood, mask and paintwork come with the download; the body and robe under them are read from your own KOTOR II.
 
-## What is new in version 4
+**Lost or sold one?** In single-player, press the **` / ~** key (below Escape) to open the console, type one of these and press **Enter**. It goes into your inventory.
+
+| Armor | Command |
+|---|---|
+| Jedi Armor, hood down | `giveitem ka_jedi_armor` |
+| Jedi Armor, hood raised | `giveitem ka_jedi_armor_h` |
+| Jedi Armor, hood raised and Revan's mask | `giveitem ka_jedi_armor_m` |
+
+Every other cheat is in the [cheat sheet](docs/CHEATS.md).
 
 ### KOTOR Prologue: four story missions
 
