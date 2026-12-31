@@ -268,6 +268,7 @@ Open the combat arena and choose **Missions**. The page is now **KOTOR Prologue*
 ### Fixes
 
 - **Running over bumps**: your character no longer dips into a crouch for a moment when running over a bump or the top of a slope.
+- **Ending a conversation no longer makes you jump** when you skip through it with the controller's A button or the space bar.
 - **Rifles** are carried in one hand when lowered on the move and in both hands when aiming or fighting, in both games.
 - **Vibroblades and swords** are put away calmly instead of with a lightsaber's flourish, and a single saber no longer gets stuck in a wide one-handed stance.
 - **Darth Revan's and Revan Redeemed's robes** no longer stand hunched, and the Sith Governor's collar sits right.
