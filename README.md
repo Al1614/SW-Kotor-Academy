@@ -146,7 +146,7 @@ Delete the **KOTOR Academy** folder and the desktop shortcut. Your games are unt
 
 - **"KOTOR Academy cannot start yet"**: the message underneath says what is missing. Install that, then try again.
 - **It cannot find a game**: when it asks, click **Yes** and pick the folder where that game is installed.
-- **The story movies do not play**: they need a free program called [FFmpeg](https://ffmpeg.org/download.html) installed on your PC. Without it the movies are skipped and the game carries on.
+- **The story movies do not play**: download the newest release. The movies now play with nothing extra to install; older downloads needed a separate program called FFmpeg.
 - **The second locked door on the Endar Spire will not open**: Trask opens it. Click Trask's portrait to switch to him, look at the door, change the action from Open to **Security** (mouse wheel, or D-pad right on a controller), then use it. Switch back to your own character afterwards.
 - **The door after that one stays locked, and the room before it was empty**: this was a bug in earlier downloads, when the Security door opened while Trask was still talking. Download the newest release, then load a save from before that door or start a new game. A save made after it happened stays stuck.
 - **A mod's texture looks wrong**: check the same file is not also in your KOTOR `Override` folder or in `mods` from another pack. The one in `mods` is used first, then `Override`, then the game's own.
@@ -196,6 +196,24 @@ The short version:
 - **Force powers are real time**, cost what they always did, and keep the original effects.
 
 The full explanation, with the numbers, is in [How combat works](docs/COMBAT.md). Every rule the game plays by is in the [rulebook](docs/RULEBOOK.md). Console cheats for single-player are in the [cheat sheet](docs/CHEATS.md).
+
+## What is new in version 4.1
+
+### Lightsaber cuts
+
+- **Cuts follow the swing.** A killing lightsaber slash now cuts the body where the blade actually went, across the waist, chest, neck, an arm or a leg, and each piece falls on its own.
+- **Molten wounds.** The cut glows white-gold, cools through red embers to black, and leaves a scorched ring on the skin, with sparks, smoke and a cleave sound.
+- **It works on people, droids and beasts**, robes and armour included.
+- **Vibroblades and swords** cut less often, and only an arm, a leg or the head.
+- **A stab kills without a cut**, and the Dismemberment setting still turns all of it off.
+
+### Story movies
+
+- **The games' movies play with nothing extra to install.** FFmpeg is no longer needed.
+
+### Smoother play on long saves
+
+- **The Ebon Hawk no longer slows down** after many hours, or when the gizka have moved in. The same fix helps any place you have spent a long time in, in both games.
 
 ## What is new in version 4
 
